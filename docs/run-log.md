@@ -17,8 +17,13 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
 - [x] prompt #6: Rencana UMA 2 ada di docs/rencana-uma.md. Mohon setujui (atau koreksi) 4 poin di bagian 7: ras uji HumanFemaleDCS, UI Toolkit, tanpa Addressables di Fase 0, format simpan compressed AvatarDefinition. Lalu impor UMA 2 dari Asset Store sesuai bagian 1 sebelum prompt #7.
   - Jawaban 2026-12-10: setuju semua. Pengguna bilang UMA 2 sudah diimpor, tapi Assets/UMA belum ditemukan di disk (dicek Claude).
 
-- [ ] prompt #7: UMA 2 belum ada di proyek (Assets/UMA tidak ditemukan, dicek 2026-12-10). Langkah manual: pastikan Unity membuka proyek Documents/Khans/NiaZoi → Window → Package Manager → My Assets → UMA 2 → Download → Import → Import. Tunggu Assets/UMA muncul, jalankan konversi URP, lalu UMA → Global Library → Rebuild From Project. Balas setelah folder terlihat.
+- [x] prompt #7: UMA 2 belum ada di proyek (Assets/UMA tidak ditemukan, dicek 2026-12-10). Langkah manual: pastikan Unity membuka proyek Documents/Khans/NiaZoi → Window → Package Manager → My Assets → UMA 2 → Download → Import → Import. Tunggu Assets/UMA muncul, jalankan konversi URP, lalu UMA → Global Library → Rebuild From Project. Balas setelah folder terlihat.
   - Cek ulang 2026-12-10: Unity terbuka di proyek NiaZoi (benar), tapi Assets/UMA tetap tidak ada, Editor.log tanpa impor UMA, cache Asset Store (~/Library/Unity/Asset Store-5.x) kosong → paket belum terunduh/terimpor.
+  - Jawaban 2026-12-10: UMA 2 diganti UMA 3 (disetujui), sudah diimpor ke Assets/UMA (3.1.7).
+
+- [ ] prompt #7: Dua hal setelah impor UMA 3, belum di-commit, butuh keputusanmu:
+  1. Assets/UMA berukuran 939 MB. Usul: tambahkan `/Assets/UMA/` ke .gitignore dan catat cara impor ulang di docs/build.md (repo tetap kecil; clone baru wajib impor UMA 3.1.7 dulu). Atau tetap di-commit (pakai Git LFS)?
+  2. Impor UMA mengubah ProjectSettings: tag UMAKeepChain/UMAIgnore ditambah (dibutuhkan UMA), Enter Play Mode Options dinyalakan, dan preload InputSystem_Actions di Player Settings terhapus. Usul: commit tag UMA, kembalikan preload InputSystem_Actions, biarkan Enter Play Mode Options. Setuju?
 
 ## BUTUH BANTUAN
 
@@ -57,3 +62,4 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
 6. Scenes/Test_UMA.unity: UMA_GLIB_Mobile, Character (DCA, ras Human Female 3.0, tanpa walker acak), kamera, cahaya, lantai, UIDocument, FpsOverlay.
 7. PlayMode test Tests/PlayMode/UmaWardrobeTests.cs: tiap baju terpasang di slot yang benar.
 8. Play Mode: klik tiap tombol, screenshot docs/screenshots/p07-*.png, cek Console.
+- Hasil: UMA 3.1.7 (bukan UMA 2), ras Human Female 3.0; baju Olahraga memakai sweater (bukan sport bra). Klik tombol lewat NavigationSubmitEvent UI Toolkit via Unity MCP; Console 0 error (2 warning internal Metal "memoryless"); PlayMode test SMCity.Tests.PlayMode 1/1 lulus. Fps Editor ~1000+ (bukan angka HP).

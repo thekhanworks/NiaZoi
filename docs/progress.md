@@ -24,7 +24,7 @@ Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan c
 ### Fase 0 · Minggu 3–4: pipeline karakter
 
 - [x] #6 [P-06] Rencana UMA 2 (plan dulu) — 2026-12-10 · bb174da (docs/rencana-uma.md, disetujui)
-- [ ] #7 [P-07] Scene uji UMA dan 3 baju (menunggu jawaban)
+- [x] #7 [P-07] Scene uji UMA dan 3 baju — 2026-12-10 · 4a456fb (screenshot: docs/screenshots/p07-baju1-kaos.png, p07-baju2-olahraga.png, p07-baju3-gaun.png; Console 0 error; PlayMode test 1/1 lulus)
 - [ ] #8 [P-08] Slider DNA dan simpan resep
 - [ ] #9 [P-09] Ukur UMA di HP
 - [ ] #10 [P-10] Pembanding MetaHuman (opsional)
@@ -126,6 +126,11 @@ Format: `- <tanggal> · prompt #N · <keputusan> · alasan: <alasan>`
 - 2026-12-10 · prompt #6 · UI uji UMA pakai UI Toolkit · alasan: sesuai CLAUDE.md, disetujui pengguna.
 - 2026-12-10 · prompt #6 · Fase 0 tanpa Addressables untuk UMA (Global Library biasa), diputuskan ulang setelah #16 · alasan: sederhana dulu, disetujui pengguna.
 - 2026-12-10 · prompt #6 · Format simpan resep: compressed AvatarDefinition string, lokal saja · alasan: kecil dan siap multiplayer, disetujui pengguna.
+
+- 2026-12-10 · prompt #7 · Pakai UMA 3.1.7 (penerus UMA 2 di Asset Store), ras uji "Human Female 3.0" pengganti HumanFemaleDCS · alasan: UMA 2 tidak lagi ada di Asset Store, disetujui pengguna; API DCA sama.
+- 2026-12-10 · prompt #7 · Tiga baju uji: Kaos (tshirt/shorts turquoise), Olahraga (sweater + celana granit), Gaun (dress tenis) dari recipe bawaan UMA 3; atasan sport bra tidak dipakai · alasan: pantas untuk anak.
+- 2026-12-10 · prompt #7 · Namespace skrip baru SMCity.Test dengan asmdef sendiri (SMCity.Test, SMCity.Tests.PlayMode) · alasan: ikut FpsOverlay (SMCity.DebugTools) dan supaya bisa dites PlayMode.
+- 2026-12-10 · prompt #7 · Scene uji dibangun lewat Unity MCP (execute_code), tidak lewat ProjectSettings; Test_UMA belum dimasukkan ke Build Settings · alasan: ProjectSettings hanya diubah bila prompt meminta; masuk build di prompt #9.
 
 ## Catatan
 
