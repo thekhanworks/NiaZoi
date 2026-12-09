@@ -17,6 +17,8 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
 - [x] prompt #6: Rencana UMA 2 ada di docs/rencana-uma.md. Mohon setujui (atau koreksi) 4 poin di bagian 7: ras uji HumanFemaleDCS, UI Toolkit, tanpa Addressables di Fase 0, format simpan compressed AvatarDefinition. Lalu impor UMA 2 dari Asset Store sesuai bagian 1 sebelum prompt #7.
   - Jawaban 2026-12-10: setuju semua. Pengguna bilang UMA 2 sudah diimpor, tapi Assets/UMA belum ditemukan di disk (dicek Claude).
 
+- [ ] prompt #7: UMA 2 belum ada di proyek (Assets/UMA tidak ditemukan, dicek 2026-12-10). Langkah manual: pastikan Unity membuka proyek Documents/Khans/NiaZoi → Window → Package Manager → My Assets → UMA 2 → Download → Import → Import. Tunggu Assets/UMA muncul, jalankan konversi URP, lalu UMA → Global Library → Rebuild From Project. Balas setelah folder terlihat.
+
 ## BUTUH BANTUAN
 
 ## Riwayat
