@@ -1,4 +1,4 @@
-// Misi harian (PDF: misi harian anak 3 hitungan + 1 aktivitas; dewasa lebih banyak soal).
+// Misi harian (PDF: anak 3 hitungan + 1 gerak; dewasa 5 soal + gerak).
 export const WEATHER = {
   cerah: { id: 'cerah', icon: '☀️', label: 'Cerah', theme: 'santai' },
   hujan: { id: 'hujan', icon: '🌧️', label: 'Hujan', theme: 'hujan' },
@@ -29,6 +29,7 @@ export function dailyMissions(bandId, weatherId) {
       ...common,
       M('hitung', '🔢', 'Main hitung 3 kali', 'Ayo berhitung tiga kali di sekolah.', { goal: 3 }),
       M('taman', '🌳', 'Main ayunan di taman', 'Ayo ke taman main ayunan!'),
+      M('gerak', '🤸', 'Senam 1 kali', 'Ayo senam! Klik dirimu sendiri, lalu pilih senam.'),
       M('tidur', '🛏️', 'Pakai piyama lalu tidur', 'Kalau sudah malam, pakai piyama lalu tidur ya.'),
     ];
   }
@@ -36,6 +37,7 @@ export function dailyMissions(bandId, weatherId) {
     ...common,
     M('kerja', '💼', bandId === 'anak' ? 'Selesaikan 1 sesi sekolah/kerja' : 'Selesaikan 5 soal kerja', 'Pergi ke sekolah atau kantor.', { goal: bandId === 'anak' ? 1 : 5 }),
     M('ngobrol', '💬', 'Ngobrol dengan tetangga', 'Sapa tetanggamu.'),
+    M('gerak', '🤸', 'Bergerak: senam 1 sesi', 'Klik dirimu sendiri, lalu pilih senam.'),
     M('tidur', '🛏️', 'Tidur tepat waktu', 'Tidur sebelum terlalu malam.'),
   ];
 }

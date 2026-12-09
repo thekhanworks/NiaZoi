@@ -30,6 +30,8 @@ Bangun file `.dmg` dan `.zip` (Universal: Apple Silicon dan Intel) ke folder `re
 npm run mac
 ```
 
+**Tanpa perlu build sendiri:** setiap push ke GitHub otomatis membangun `.dmg` di runner macOS (`.github/workflows/mac.yml`). Buka tab **Actions** di GitHub → run "Build Mac app" terbaru → unduh **Kota-Kecilku-mac** di bagian *Artifacts*.
+
 App belum ditandatangani (unsigned). Pada pembukaan pertama, **klik kanan → Open** pada *Kota Kecilku.app*, atau buka *System Settings → Privacy & Security → Open Anyway*.
 
 Uji:
@@ -71,6 +73,9 @@ Tombol 🧱 mengganti mode dinding (potong, rendah, penuh), 📷 mengambil foto,
 | ≥ 30 baju + misi baju sesuai cuaca | `src/game/catalog.js` (37 item), `src/game/missions.js` (cerah, hujan, dingin, pesta) |
 | Kebutuhan, aksi, otonomi | `src/sim/*`: lapar, energi, bersih, senang, sosial; antrean aksi; AI utility; jalan A* |
 | Rumah + 3 lokasi kota | rumah (kamar, kamar mandi, dapur, ruang tamu), Toko, Sekolah & Kantor, Bank & Kafe, rumah Nenek & Kakek, taman (kolam, ayunan, perosotan) |
+| Minimal 3 bab cerita, misi baju bertema per bab | `src/game/chapters.js`: 1 Hari Pertama, 2 Pesta Ulang Tahun Dimas, 3 Siap ke Pantai, 4 Dokter Cilik Menjenguk Nenek, 5 Wawancara Kerja (13+). Tiap bab punya pembuka bergambar yang dibacakan, hadiah baju bertema, dan hadiah koin/bintang |
+| Tes level awal + kesulitan adaptif | sesi sekolah/kerja pertama menjadi tes singkat; semua mini game mulai dari level hasil tes |
+| Misi harian: hitungan + gerak | misi 🤸 senam setiap hari untuk semua umur |
 | Ekonomi: harga, celengan, diskon, cicilan | `src/game/economy.js`, toko dan bank di `src/ui/panels.js` |
 | Gerak tubuh = koin | aksi Senam / Dansa (kamera tubuh di fase F3) |
 | Batas waktu bermain | diatur orang tua; layar "waktunya istirahat" yang lembut |

@@ -1,0 +1,35 @@
+# Bangun app Mac (.dmg + .zip, Universal) di runner macOS GitHub, lalu unggah sebagai artifact.
+# Unduh dari tab Actions → run terbaru → bagian "Artifacts".
+name: Build Mac app
+
+on:
+  push:
+    branches: ['main', 'claude/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build .dmg dan .zip
+        run: npm run mac
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kota-Kecilku-mac
+          path: |
+            release/*.dmg
+            release/*.zip
+          if-no-files-found: error

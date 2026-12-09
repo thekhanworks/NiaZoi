@@ -184,3 +184,23 @@ input.text { font: inherit; font-size: 22px; padding: 12px 16px; border-radius: 
 .story { max-width: 640px; font-size: 22px; line-height: 1.5; }
 .story .page { min-height: 150px; }
 .story .art { font-size: 80px; text-align: center; }
+
+/* Bab cerita */
+.chapter .dots { display: flex; gap: 8px; justify-content: center; margin: 6px 0 12px; }
+.chapter .dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(0,0,0,.15); }
+.chapter .dots span.on { background: #ffd166; }
+.chapter.done { text-align: center; }
+.chapter.done .page { min-height: 0; margin: 8px 0; }
+.chapter .reward { font-size: 30px; font-weight: 800; color: #ffd166; margin: 8px 0; }
+.hud-right { position: fixed; right: 14px; top: 78px; width: 270px; display: flex; flex-direction: column; gap: 10px; z-index: 5; }
+.hud-right .hud-missions { position: static; width: auto; }
+.hud-chapter { padding: 10px 14px 12px; border-radius: 20px; background: var(--bg); color: #fff; cursor: pointer;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.hud-chapter h4 { margin: 0 0 6px; font-size: 14px; display: flex; justify-content: space-between; gap: 6px; }
+.hud-chapter .steps { display: flex; gap: 6px; }
+.hud-chapter .st { flex: 1; text-align: center; font-size: 24px; padding: 4px 0; border-radius: 10px; background: rgba(255,255,255,.08); }
+.hud-chapter .st.next { background: rgba(255, 209, 102, .3); outline: 2px solid #ffd166; animation: pulse 1.6s infinite; }
+.hud-chapter .st.done { opacity: .55; }
+.hud-chapter .cur { font-size: 13px; margin-top: 6px; opacity: .9; }
+.kid .hud-chapter .cur { display: none; }
+@keyframes pulse { 50% { transform: scale(1.08); } }

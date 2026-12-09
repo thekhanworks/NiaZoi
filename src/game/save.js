@@ -5,8 +5,9 @@ import { initialSkill } from './adaptive.js';
 import { ageFromBirthYear, bandForAge, rulesFor, bodyScaleFor } from './age.js';
 import { DEFAULT_OUTFIT, starterClothes, FURNITURE } from './catalog.js';
 import { GAMES } from '../minigames/math.js';
+import { newChapterState } from './chapters.js';
 
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 const KEY = 'kotakecilku.save';
 
 export const SKIN_TONES = ['#f6d7c3', '#eac0a0', '#d9a57e', '#c18a63', '#9c6644', '#7a4b2c', '#5a3520'];
@@ -46,6 +47,8 @@ export function makeProfile({ name, birthYear, appearance = {}, outfit = {} }) {
     dailyLimit: rules.defaultDailyMinutes,
     timeLog: { date: null, minutes: 0 },
     daily: { date: null, missions: [] },
+    chapter: newChapterState(),
+    placed: false,
   };
 }
 
@@ -74,7 +77,12 @@ export function emptySave() {
 }
 
 const MIGRATIONS = {
-  // 1: (data) => ({ ...data, version: 2 })
+  // v2: bab cerita + tes level awal. Profil lama yang sudah pernah kerja dianggap sudah dites.
+  1: (data) => ({
+    ...data,
+    version: 2,
+    profiles: (data.profiles ?? []).map((p) => ({ chapter: newChapterState(), placed: (p.career?.sessions ?? 0) > 0, ...p })),
+  }),
 };
 
 export function migrate(data) {

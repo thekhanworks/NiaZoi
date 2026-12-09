@@ -4,6 +4,8 @@ import { el, btn, root } from './ui.js';
 import { NEED_KEYS, NEED_INFO, mood } from '../sim/needs.js';
 import { ACTIONS } from '../sim/actions.js';
 import { WEATHER } from '../game/missions.js';
+import { currentChapter, chaptersFor } from '../game/chapters.js';
+import { bandForAge } from '../game/age.js';
 import { audio } from '../engine/audio.js';
 import { faceFor } from './screens.js';
 
@@ -21,9 +23,11 @@ export class Hud {
     this.top.append(this.who, this.timePill, this.tools);
     this.needs = el('div', { class: 'hud-needs' });
     this.missions = el('div', { class: 'hud-missions' });
+    this.chapter = el('div', { class: 'hud-chapter' });
+    this.right = el('div', { class: 'hud-right' }, this.chapter, this.missions);
     this.queue = el('div', { class: 'hud-queue' });
     this.labels = el('div');
-    this.node.append(this.top, this.needs, this.missions, this.queue, this.labels);
+    this.node.append(this.top, this.needs, this.right, this.queue, this.labels);
     this.buildTools();
     this.pie = null;
     this.bubbleEls = new Map();
@@ -76,6 +80,30 @@ export class Hud {
           el('div', { class: 'track' }, el('div', { class: 'fill', style: { width: `${v}%`, background: needColor(v) } })));
         row.addEventListener('mouseenter', () => audio.speak(v < 35 ? NEED_INFO[k].low : NEED_INFO[k].label));
         this.needs.append(row);
+      }
+    }
+
+    // bab cerita
+    const band = bandForAge(p.age).id;
+    const cs = p.chapter;
+    const ch = cs?.started ? currentChapter(cs, band) : null;
+    const ckey = ch ? `${ch.id}|${cs.done.join(',')}` : 'none';
+    if (this._chapter !== ckey) {
+      this._chapter = ckey;
+      this.chapter.innerHTML = '';
+      this.chapter.style.display = ch ? '' : 'none';
+      if (ch) {
+        const n = chaptersFor(band).indexOf(ch) + 1;
+        const nextIdx = ch.steps.findIndex((_, i) => !cs.done.includes(i));
+        this.chapter.append(
+          el('h4', {}, el('span', {}, `📖 Bab ${n}: ${ch.title}`), el('span', {}, `${cs.done.length}/${ch.steps.length}`)),
+          el('div', { class: 'steps' }, ...ch.steps.map((st, i) => {
+            const b = el('div', { class: `st${cs.done.includes(i) ? ' done' : i === nextIdx ? ' next' : ''}`, title: st.label }, cs.done.includes(i) ? '✅' : st.icon);
+            b.addEventListener('click', (e) => { e.stopPropagation(); audio.speak(st.speak); g.guideChapterStep(st); });
+            return b;
+          })),
+          el('div', { class: 'cur' }, nextIdx >= 0 ? `➡️ ${ch.steps[nextIdx].label}` : ''));
+        this.chapter.onclick = () => { if (nextIdx >= 0) { audio.speak(ch.steps[nextIdx].speak); g.guideChapterStep(ch.steps[nextIdx]); } };
       }
     }
 

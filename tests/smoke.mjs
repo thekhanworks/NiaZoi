@@ -36,6 +36,14 @@ await step('buat profil anak', async () => {
   await page.click('.creator footer .btn.big');
   await page.waitForFunction(() => window.game?.mode === 'play');
 });
+await step('pembuka bab 1 dan langkah bab', async () => {
+  await page.waitForSelector('.chapter', { timeout: 15000 });
+  await shot('04a-bab-pembuka');
+  while (await page.$('.chapter')) { await page.click('.chapter .btn.big'); await page.waitForTimeout(300); }
+  await page.waitForSelector('.hud-chapter .st.next');
+  await page.evaluate(() => window.game.chapterEvent(window.game.activeProfile, 'act:mandi'));
+  await page.waitForFunction(() => document.querySelectorAll('.hud-chapter .st.done').length === 1);
+});
 await page.waitForTimeout(2500);
 await shot('04-town');
 const state = await page.evaluate(() => ({

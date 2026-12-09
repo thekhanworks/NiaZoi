@@ -12,10 +12,11 @@ import { GameClock } from '../sim/clock.js';
 import { mood } from '../sim/needs.js';
 import * as Save from './save.js';
 import { bandForAge, rulesFor } from './age.js';
-import { recordAnswer, accuracy } from './adaptive.js';
+import { recordAnswer, accuracy, START_LEVEL } from './adaptive.js';
 import { payFor, newDay } from './economy.js';
 import { FURNITURE, BIG_ITEMS, outfitMatch, PAJAMAS } from './catalog.js';
 import { dailyMissions, progressMission, allDone, pickWeather, WEATHER } from './missions.js';
+import { chaptersFor, currentChapter, chapterEvent, advanceChapter, newChapterState, pendingOutfitThemes } from './chapters.js';
 import { gamesForBand } from '../minigames/math.js';
 import { rng } from '../core/rng.js';
 import { Hud } from '../ui/hud.js';
@@ -23,6 +24,7 @@ import { el, btn, openScreen, closeScreen, closeButton, toast, coinFly, screenOp
 import { profileScreen, parentGate, settingsScreen, storyScreen, timeOverScreen } from '../ui/screens.js';
 import { creatorPanel, shopScreen, bankScreen } from '../ui/panels.js';
 import { runSession } from '../ui/minigame.js';
+import { chapterIntroScreen, chapterDoneScreen } from '../ui/chapter.js';
 
 const STUDIO = new THREE.Vector3(200, 0, 200);
 const todayKey = () => new Date().toISOString().slice(0, 10);
@@ -313,6 +315,7 @@ export class Game {
       toast(`${w.icon} ${greet}`, { speak: greet, good: true });
     }
     this.checkTimeLimit();
+    this.maybeStartChapter(p);
   }
 
   ensureDaily(p) {
@@ -463,6 +466,7 @@ export class Game {
   }
 
   onPurchased(item, profile) {
+    this.chapterEvent(profile, 'buy');
     if (item.size) {
       this.save.family.inventory.push(item.id);
       closeAll();
@@ -572,6 +576,10 @@ export class Game {
       if (def.tv) this.town.tvScreens.forEach((s) => { s.material.emissiveIntensity = 0; });
       if (!d.completed || !sim.profile) return;
       const p = sim.profile;
+      if (isPlayer) {
+        this.chapterEvent(p, `act:${id}`);
+        if (target?.sim?.npc) this.chapterEvent(p, `act:${id}@${target.sim.npc.id}`);
+      }
       if (def.mission) {
         if (id === 'tidur' && bandForAge(p.age).id === 'kecil' && outfitMatch(p.outfit, 'tidur') < 0.66) return;
         this.progress(p, def.mission, 1);
@@ -612,7 +620,7 @@ export class Game {
     if (kind === 'cook') {
       runSession({ title: 'Masak di dapur', bandId: band, games: ['koki'], count: band === 'kecil' ? 2 : 3, levelOf: (g) => p.skills[g].level,
         onAnswer: (g, ok) => this.onMathAnswer(p, g, ok),
-        onDone: ({ aborted }) => { if (!aborted) { sim.needs.lapar = Math.min(100, sim.needs.lapar + 60); sim.say('😋'); this.progress(p, 'sarapan', 1); audio.happy(); } } });
+        onDone: ({ aborted }) => { if (!aborted) { sim.needs.lapar = Math.min(100, sim.needs.lapar + 60); sim.say('😋'); this.progress(p, 'sarapan', 1); this.chapterEvent(p, 'cook'); audio.happy(); } } });
       return;
     }
     if (kind === 'study') { this.startWork(p, gamesForBand(band).map((g) => g.id), 'Belajar', { practice: true }); return; }
@@ -620,7 +628,7 @@ export class Game {
     if (kind === 'story') {
       const rabbit = target?.rabbitHole;
       if (rabbit) this.goAway(sim, target);
-      storyScreen(this, { teller: target?.sim?.name ?? (rabbit ? 'Nenek' : 'Bunda'), onDone: () => { if (rabbit) this.comeBack(sim, target); sim.needs.senang = Math.min(100, sim.needs.senang + 30); sim.needs.sosial = Math.min(100, sim.needs.sosial + 30); this.progress(p, 'dongeng', 1); } });
+      storyScreen(this, { teller: target?.sim?.name ?? (rabbit ? 'Nenek' : 'Bunda'), onDone: () => { if (rabbit) this.comeBack(sim, target); sim.needs.senang = Math.min(100, sim.needs.senang + 30); sim.needs.sosial = Math.min(100, sim.needs.sosial + 30); this.progress(p, 'dongeng', 1); this.chapterEvent(p, 'story'); const who = target?.sim?.npc?.id ?? (target?.kind === 'grandparents' || id === 'kunjungi' ? 'nenek' : null); if (who) this.chapterEvent(p, `story@${who}`); } });
       return;
     }
     if (kind === 'shop') { this.goAway(sim, target); shopScreen(this, p); this.onScreenClosed(() => this.comeBack(sim, target)); return; }
@@ -671,15 +679,25 @@ export class Game {
     const band = bandForAge(p.age).id;
     const count = band === 'kecil' ? 3 : 5;
     let combo = 0, earned = 0;
+    // Tes level awal (PDF F1): sesi pertama naik cepat bila benar, lalu semua mini game mulai dari level hasil tes.
+    const placement = !p.placed && !practice;
+    let place = START_LEVEL[band] ?? 1;
+    if (placement) toast(band === 'kecil' ? '🌟 Main tebak-tebakan dulu ya!' : '📝 Tes level awal singkat: soal menyesuaikan kemampuanmu', { speak: true });
     runSession({
-      title, bandId: band, games, count,
-      levelOf: (g) => Math.min(10, p.skills[g].level + (overtime ? 2 : 0)),
+      title: placement ? `${title} · tes awal` : title, bandId: band, games, count,
+      levelOf: (g) => (placement ? place : Math.min(10, p.skills[g].level + (overtime ? 2 : 0))),
       onAnswer: (g, ok) => {
+        if (placement) place = Math.max(1, Math.min(10, place + (ok ? (band === 'kecil' ? 1 : 2) : -1)));
         combo = ok ? combo + 1 : 0;
         earned += this.onMathAnswer(p, g, ok, { combo, overtime, practice });
       },
       onDone: ({ correct, aborted }) => {
         const sim = this.familySims.get(p.id);
+        if (placement && !aborted) {
+          p.placed = true;
+          for (const g of gamesForBand(band)) p.skills[g.id] = { ...p.skills[g.id], level: place, streak: 0, misses: 0 };
+          if (band !== 'kecil') toast(`📈 Level awal kamu: ${place}`, { good: true });
+        }
         if (!practice && !aborted) {
           p.career.sessions++;
           p.career.correct += correct;
@@ -690,6 +708,7 @@ export class Game {
             toast(`🎊 Naik jabatan! Level ${p.career.level} — gaji naik`, { good: true, speak: band === 'kecil' ? 'Hore! Kamu dapat bintang emas!' : true });
             p.stars += 2;
           }
+          this.chapterEvent(p, 'work');
           if (sim) { sim.needs.energi = Math.max(0, sim.needs.energi - 12); sim.needs.lapar = Math.max(0, sim.needs.lapar - 10); sim.needs.sosial = Math.min(100, sim.needs.sosial + 15); }
         }
         if (earned) toast(`🪙 +${earned} koin`, { good: true });
@@ -713,6 +732,10 @@ export class Game {
   }
 
   checkOutfitMission(p) {
+    const band = bandForAge(p.age).id;
+    for (const theme of pendingOutfitThemes(p.chapter, band)) {
+      if (outfitMatch(p.outfit, theme) >= 0.33) this.chapterEvent(p, `outfit:${theme}`);
+    }
     const m = p.daily?.missions?.find((x) => x.id === 'baju_tema' && !x.done);
     if (!m) return;
     const score = outfitMatch(p.outfit, m.theme);
@@ -744,6 +767,69 @@ export class Game {
     this.persist();
   }
 
+  // ---------- Bab cerita ----------
+  maybeStartChapter(p) {
+    p.chapter ??= newChapterState();
+    const band = bandForAge(p.age).id;
+    const ch = currentChapter(p.chapter, band);
+    if (!ch || p.chapter.started) return;
+    const number = chaptersFor(band).indexOf(ch) + 1;
+    const open = () => {
+      if (screenOpen() || this.mode !== 'play' || this.activeProfile !== p) { setTimeout(open, 1500); return; }
+      chapterIntroScreen(this, ch, number, {
+        onStart: () => {
+          p.chapter = { ...p.chapter, started: true };
+          for (const id of ch.gift ?? []) if (!p.owned.includes(id)) p.owned.push(id);
+          if (ch.gift?.length) toast('🎁 Hadiah baru ada di lemari!', { good: true });
+          this.persist();
+        },
+      });
+    };
+    setTimeout(open, 1200);
+  }
+
+  chapterEvent(p, ev) {
+    if (!p?.chapter) return;
+    const band = bandForAge(p.age).id;
+    const { state, stepDone, chapterDone } = chapterEvent(p.chapter, band, ev);
+    if (!stepDone) return;
+    p.chapter = state;
+    audio.coin();
+    toast(`${stepDone.icon} ${stepDone.label} ✔`, { good: true, speak: band === 'kecil' ? `Hore! ${stepDone.label}!` : false });
+    if (chapterDone) {
+      const list = chaptersFor(band);
+      const number = list.indexOf(chapterDone) + 1;
+      const reward = chapterDone.reward;
+      p.wallet += reward.coins; p.stars += reward.stars;
+      p.chapter = advanceChapter(p.chapter);
+      const next = currentChapter(p.chapter, band);
+      const show = () => {
+        if (screenOpen()) { this.onScreenClosed(show); return; }
+        chapterDoneScreen(this, chapterDone, number, { reward, next, onNext: () => this.maybeStartChapter(p) });
+      };
+      setTimeout(show, 600);
+    }
+    this.persist();
+  }
+
+  guideChapterStep(st) {
+    if (!st.guide) return;
+    let pos = null;
+    if (st.guide.startsWith('npc:')) {
+      const npc = this.npcs.find((n) => n.npc?.id === st.guide.slice(4));
+      if (npc) pos = { x: npc.pos.x, z: npc.pos.z };
+      else if (st.guide === 'npc:nenek') pos = { x: 18.5, z: 4.8 };
+    } else {
+      const it = this.town.interactables.find((x) => x.kind === st.guide);
+      if (it) pos = { x: it.spot[0], z: it.spot[1] };
+    }
+    if (!pos) return;
+    this.follow = false;
+    this.hud.followBtn.classList.remove('on');
+    this.controls.target.set(pos.x, 0.8, pos.z);
+    this.marker(pos);
+  }
+
   guideMission(m) {
     const where = { mandi: 'shower', sarapan: 'table', baju_tema: 'wardrobe', hitung: 'work', kerja: 'work', taman: 'swing', tidur: 'bed', ngobrol: null, dongeng: 'bookshelf' }[m.id];
     const it = this.town.interactables.find((x) => x.kind === where);
@@ -765,6 +851,8 @@ export class Game {
       if (i >= 6) {
         card.innerHTML = '';
         p.senamCount = (p.senamCount ?? 0) + 1;
+        this.progress(p, 'gerak', 1);
+        this.chapterEvent(p, 'senam');
         const pay = payFor(bandForAge(p.age).id, 'move');
         p.wallet += pay;
         sim.needs.senang = Math.min(100, sim.needs.senang + 25);
