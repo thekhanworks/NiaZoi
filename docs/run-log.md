@@ -14,7 +14,8 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
   5. Balas di sini: model HP, RAM, dan angka fps/1% low/memori dari overlay (atau foto layar). Claude lalu menulis docs/perangkat.md dan mencentang #5.
   - Jawaban 2026-12-10: HP SM-N950F tersambung; build lewat menu (SDK API 37 di-update lewat dialog Unity); APK dipasang dan diuji Claude lewat adb.
 
-- [ ] prompt #6: Rencana UMA 2 ada di docs/rencana-uma.md. Mohon setujui (atau koreksi) 4 poin di bagian 7: ras uji HumanFemaleDCS, UI Toolkit, tanpa Addressables di Fase 0, format simpan compressed AvatarDefinition. Lalu impor UMA 2 dari Asset Store sesuai bagian 1 sebelum prompt #7.
+- [x] prompt #6: Rencana UMA 2 ada di docs/rencana-uma.md. Mohon setujui (atau koreksi) 4 poin di bagian 7: ras uji HumanFemaleDCS, UI Toolkit, tanpa Addressables di Fase 0, format simpan compressed AvatarDefinition. Lalu impor UMA 2 dari Asset Store sesuai bagian 1 sebelum prompt #7.
+  - Jawaban 2026-12-10: setuju semua. Pengguna bilang UMA 2 sudah diimpor, tapi Assets/UMA belum ditemukan di disk (dicek Claude).
 
 ## BUTUH BANTUAN
 

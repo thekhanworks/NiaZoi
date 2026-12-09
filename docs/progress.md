@@ -23,7 +23,7 @@ Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan c
 
 ### Fase 0 · Minggu 3–4: pipeline karakter
 
-- [ ] #6 [P-06] Rencana UMA 2 (plan dulu) (menunggu jawaban)
+- [x] #6 [P-06] Rencana UMA 2 (plan dulu) — 2026-12-10 · bb174da (docs/rencana-uma.md, disetujui)
 - [ ] #7 [P-07] Scene uji UMA dan 3 baju
 - [ ] #8 [P-08] Slider DNA dan simpan resep
 - [ ] #9 [P-09] Ukur UMA di HP
@@ -121,6 +121,11 @@ Format: `- <tanggal> · prompt #N · <keputusan> · alasan: <alasan>`
 - 2026-12-09 · prompt #5 · Build dev menghasilkan APK (buildAppBundle=false) ke Builds/ yang di-.gitignore; docs/build.md memuat perintah adb Debian sesuai prompt plus catatan path adb macOS · alasan: adb install butuh APK, dan laptop sekarang macOS dengan adb belum di PATH.
 - 2026-12-10 · prompt #5 · Perubahan otomatis Unity saat build pertama (prefilter shader Mobile_RPAsset, preloadedAssets, batching Android di ProjectSettings) ikut di-commit · alasan: dibuat Unity sendiri saat build, bukan ditulis manual; supaya git status bersih.
 - 2026-12-10 · prompt #5 · FPS HP terkunci 30 karena targetFrameRate bawaan Android; belum diubah · alasan: satu fitur per tugas, diatur bersama setelan kualitas Rendah/Sedang/Tinggi.
+
+- 2026-12-10 · prompt #6 · Ras uji UMA HumanFemaleDCS · alasan: disetujui pengguna.
+- 2026-12-10 · prompt #6 · UI uji UMA pakai UI Toolkit · alasan: sesuai CLAUDE.md, disetujui pengguna.
+- 2026-12-10 · prompt #6 · Fase 0 tanpa Addressables untuk UMA (Global Library biasa), diputuskan ulang setelah #16 · alasan: sederhana dulu, disetujui pengguna.
+- 2026-12-10 · prompt #6 · Format simpan resep: compressed AvatarDefinition string, lokal saja · alasan: kecil dan siap multiplayer, disetujui pengguna.
 
 ## Catatan
 
