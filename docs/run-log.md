@@ -18,6 +18,7 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
   - Jawaban 2026-12-10: setuju semua. Pengguna bilang UMA 2 sudah diimpor, tapi Assets/UMA belum ditemukan di disk (dicek Claude).
 
 - [ ] prompt #7: UMA 2 belum ada di proyek (Assets/UMA tidak ditemukan, dicek 2026-12-10). Langkah manual: pastikan Unity membuka proyek Documents/Khans/NiaZoi → Window → Package Manager → My Assets → UMA 2 → Download → Import → Import. Tunggu Assets/UMA muncul, jalankan konversi URP, lalu UMA → Global Library → Rebuild From Project. Balas setelah folder terlihat.
+  - Cek ulang 2026-12-10: Unity terbuka di proyek NiaZoi (benar), tapi Assets/UMA tetap tidak ada, Editor.log tanpa impor UMA, cache Asset Store (~/Library/Unity/Asset Store-5.x) kosong → paket belum terunduh/terimpor.
 
 ## BUTUH BANTUAN
 
