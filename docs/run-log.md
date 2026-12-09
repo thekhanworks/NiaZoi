@@ -6,12 +6,13 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
 
 ## PERTANYAAN
 
-- [ ] prompt #5: Skrip build sudah ada dan lolos compile, tapi belum ada HP tersambung (`adb devices` kosong) dan APK belum dibangun. Langkah manual:
+- [x] prompt #5: Skrip build sudah ada dan lolos compile, tapi belum ada HP tersambung (`adb devices` kosong) dan APK belum dibangun. Langkah manual:
   1. Di HP anak: aktifkan Opsi pengembang (ketuk Nomor build 7x) dan USB debugging, sambungkan USB, pilih "Selalu izinkan".
   2. Cek: `~/Library/Android/sdk/platform-tools/adb devices -l` harus menampilkan status `device`.
   3. Di Unity: menu KotaKecilku → Build Android Dev (atau minta Claude menjalankannya). Hasil: Builds/KotaKecilku-dev.apk.
   4. Pasang: `~/Library/Android/sdk/platform-tools/adb install -r Builds/KotaKecilku-dev.apk`, buka app, biarkan 30 dtk.
   5. Balas di sini: model HP, RAM, dan angka fps/1% low/memori dari overlay (atau foto layar). Claude lalu menulis docs/perangkat.md dan mencentang #5.
+  - Jawaban 2026-12-10: HP SM-N950F tersambung; build lewat menu (SDK API 37 di-update lewat dialog Unity); APK dipasang dan diuji Claude lewat adb.
 
 ## BUTUH BANTUAN
 
@@ -32,3 +33,5 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
 4. Tulis docs/build.md: perintah adb Debian (install, launch, logcat -s Unity, info HP) + catatan macOS.
 5. Cek compile: csc bawaan Unity dengan referensi Assembly-CSharp-Editor.csproj → 0 error, 0 warning (Editor terbuka tidak auto-refresh, Unity MCP tidak tersedia di sesi ini).
 6. Hasil: `adb devices` kosong → Cek berhasil butuh HP; ditulis di PERTANYAAN, prompt #5 belum dicentang.
+7. Lanjutan 2026-12-10: dialog "Android SDK is missing platform API 37" → Update Android SDK. Build sukses 259 dtk, APK 42,9 MB.
+8. adb install sukses di SM-N950F (Android 9, Mali-G71, Vulkan). Screenshot adb: FPS 30,0 · 1% low 29,8 · Mem 124/229 MB → docs/perangkat.md. Log ukuran APK di BuildAndroid diperbaiki (dulu menulis totalSize 765,5 MB).

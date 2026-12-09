@@ -119,6 +119,8 @@ Format: `- <tanggal> · prompt #N · <keputusan> · alasan: <alasan>`
 - 2026-12-09 · setup · Kata kunci Opus ditambah "privasi" dan "parent"; prompt butuh HP dideteksi dari adb/logcat/"di/ke HP" · alasan: parent gate dan audit privasi termasuk keamanan anak; prompt HP tidak bisa lulus tanpa perangkat.
 - 2026-12-09 · setup · Commit per prompt memakai format "prompt #N: <judul>" (menggantikan "fase1: ...") · alasan: instruksi setup hemat token.
 - 2026-12-09 · prompt #5 · Build dev menghasilkan APK (buildAppBundle=false) ke Builds/ yang di-.gitignore; docs/build.md memuat perintah adb Debian sesuai prompt plus catatan path adb macOS · alasan: adb install butuh APK, dan laptop sekarang macOS dengan adb belum di PATH.
+- 2026-12-10 · prompt #5 · Perubahan otomatis Unity saat build pertama (prefilter shader Mobile_RPAsset, preloadedAssets, batching Android di ProjectSettings) ikut di-commit · alasan: dibuat Unity sendiri saat build, bukan ditulis manual; supaya git status bersih.
+- 2026-12-10 · prompt #5 · FPS HP terkunci 30 karena targetFrameRate bawaan Android; belum diubah · alasan: satu fitur per tugas, diatur bersama setelan kualitas Rendah/Sedang/Tinggi.
 
 ## Catatan
 

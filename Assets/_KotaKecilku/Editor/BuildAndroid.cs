@@ -57,7 +57,8 @@ namespace KotaKecilku.EditorTools
 
             if (summary.result == BuildResult.Succeeded)
             {
-                double sizeMb = summary.totalSize / (1024.0 * 1024.0);
+                // Ukuran file APK di disk (summary.totalSize = total data sebelum dikompres)
+                double sizeMb = new FileInfo(OutputPath).Length / (1024.0 * 1024.0);
                 Debug.Log($"[BuildAndroid] Build selesai: {OutputPath} ({sizeMb:F1} MB, {summary.totalTime.TotalSeconds:F0} dtk)");
                 return true;
             }

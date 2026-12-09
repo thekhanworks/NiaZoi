@@ -1,6 +1,6 @@
 # Codebase map — SM City (maks 80 baris, perbarui tiap selesai prompt)
 
-Terakhir diperbarui: 2026-12-09 (setelah prompt #5, menunggu cek HP).
+Terakhir diperbarui: 2026-12-09 (setelah prompt #5).
 
 ## Unity (proyek utama, Unity 6000.3.30f1, URP, Android)
 - Assets/_KotaKecilku/
@@ -13,7 +13,8 @@ Terakhir diperbarui: 2026-12-09 (setelah prompt #5, menunggu cek HP).
 - Assets/InputSystem_Actions.inputactions — aksi Input System bawaan
 - Packages/manifest.json — termasuk com.coplaydev.unity-mcp v10.3.0
 - ProjectSettings/ — package com.khanha.smcity, IL2CPP, ARM64, min API 26, landscape (prompt #3)
-- Belum ada: tes EditMode/PlayMode, docs/perangkat.md (menunggu HP)
+- Builds/ (di-.gitignore) — hasil APK
+- Belum ada: tes EditMode/PlayMode
 
 ## Prototipe web lama (three.js + Vite + Electron) — referensi, bukan target
 - src/{char,core,engine,game,minigames,sim,ui,world}, main.js
@@ -22,7 +23,7 @@ Terakhir diperbarui: 2026-12-09 (setelah prompt #5, menunggu cek HP).
 
 ## Dokumen
 - docs/GDD.md (GDD-xx, F-xxx), roadmap.md (RM-xx), tech-stack.md (TS-xx), prompts.md (P-xx, FX-x)
-- docs/build.md (build APK + perintah adb), docs/progress.md (checklist + Keputusan), run-log.md, setup-log.md, codebase-map.md
+- docs/build.md (build APK + perintah adb), docs/perangkat.md (HP uji + hasil fps), docs/progress.md (checklist + Keputusan), run-log.md, setup-log.md, codebase-map.md
 - docs/screenshots/pNN-*.png, docs/runs/*.log (log auto-run)
 
 ## Otomasi
