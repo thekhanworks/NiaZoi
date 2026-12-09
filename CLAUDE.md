@@ -1,7 +1,7 @@
-# CLAUDE.md — Kota Kecilku
+# CLAUDE.md — SM City
 
 ## Proyek
-- Kota Kecilku: game life-sim 3D untuk semua umur (anak 3–6, 7–12, remaja 13–17, dewasa 18+), keluarga main di satu kota.
+- SM City (nama kerja sebelumnya: Kota Kecilku): game life-sim 3D untuk semua umur (anak 3–6, 7–12, remaja 13–17, dewasa 18+), keluarga main di satu kota.
 - Uang di game didapat dari matematika, English (bicara, baca, tulis), dan gerak badan; dibelanjakan untuk baju, rumah, pet, kendaraan, usaha.
 - Gaya visual semi-realistis terinspirasi inZOI. JANGAN menyalin aset, nama, UI, atau logo inZOI; hanya inspirasi arah.
 - Target utama: anak 4 tahun (belum bisa membaca) harus bisa main lewat suara dan ikon.

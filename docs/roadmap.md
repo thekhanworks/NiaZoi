@@ -1,4 +1,4 @@
-# Roadmap — Kota Kecilku
+# Roadmap — SM City
 
 Sumber: Page "Desain Game: Kota Kecilku" (https://cursor.com/canvas/store-6ed701ff-01e2-4ba9-a6d2-bd2262ad9a07/ca561ae4-dabc-4bc1-93ed-ab0b45e232ea), diekspor 9 Des 2026.
 
@@ -103,4 +103,4 @@ Latar IT membantu di setup build, Git, profiling, dan debugging. Bagian paling l
 - Apakah chat dan voice chat dewasa memang dibutuhkan, mengingat beban moderasinya?
 - Berapa jam per minggu yang realistis untuk proyek ini?
 - Tema dunia apa yang paling disukai anak?
-- Nama game: Kota Kecilku hanya nama kerja.
+- Nama game: SM City (ditetapkan 9 Des 2026; sebelumnya nama kerja Kota Kecilku).

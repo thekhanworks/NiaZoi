@@ -1,4 +1,4 @@
-# GDD — Desain Game: Kota Kecilku
+# GDD — Desain Game: SM City
 
 Dokumen desain dan roadmap untuk game Android life-sim 3D semi-realistis bergaya inZOI untuk semua umur: dari anak 4 tahun sampai orang dewasa dan keluarga dalam satu kota, dengan uang dari matematika, English, dan gerak badan, plus AR dan pengalaman ala 4D.
 

@@ -1,4 +1,4 @@
-# Progress — Kota Kecilku
+# Progress — SM City
 
 Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan commit hash di belakangnya.
 
