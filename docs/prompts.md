@@ -31,7 +31,7 @@ Lewat Unity MCP, laporkan: versi Unity, render pipeline aktif, platform build ak
 ### Prompt #3 [P-03] — Player Settings Android
 
 ````
-Atur Player Settings Android: Scripting Backend IL2CPP, Target Architectures hanya ARM64, Minimum API Level 26, Target API Level tertinggi yang terpasang, Graphics API Vulkan lalu OpenGLES3, package name com.khanha.kotakecilku, orientasi landscape. Tampilkan tabel nilai sebelum dan sesudah, lalu commit.
+Atur Player Settings Android: Scripting Backend IL2CPP, Target Architectures hanya ARM64, Minimum API Level 26, Target API Level tertinggi yang terpasang, Graphics API Vulkan lalu OpenGLES3, package name com.khanha.smcity, orientasi landscape. Tampilkan tabel nilai sebelum dan sesudah, lalu commit.
 ````
 
 **Cek berhasil:** Screenshot Player Settings cocok dengan tabel.
