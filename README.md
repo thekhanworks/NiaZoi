@@ -1,4 +1,4 @@
-# Kota Kecilku
+# Small City
 
 Game *life-sim* 3D semi-realistis untuk keluarga, perpaduan gaya **The Sims** (kebutuhan, antrean aksi, rumah potong) dan **inZOI** (karakter dan cahaya yang lebih realistis). Pemain mencari koin lewat **matematika**, **gerak tubuh**, dan nanti **English**. Desain mengikuti dokumen *"Desain Game: Kota Kecilku (life-sim anak 4 tahun)"*.
 
