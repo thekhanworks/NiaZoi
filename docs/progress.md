@@ -18,7 +18,7 @@ Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan c
 - [x] #1 [P-01] Struktur proyek dan Git — 2026-12-09 · e909562 (screenshot: docs/screenshots/p01-project-window.png)
 - [x] #2 [P-02] Cek koneksi MCP dan proyek — 2026-12-09 · 029db61 (laporan MCP: Unity 6000.3.30f1, URP PC_RPAsset, Android aktif, 46 package)
 - [x] #3 [P-03] Player Settings Android — 2026-12-09 · 521ca2e (screenshot: docs/screenshots/p03-*.png)
-- [ ] #4 [P-04] Scene Boot dan overlay FPS
+- [x] #4 [P-04] Scene Boot dan overlay FPS — 2026-12-09 · e747a77 (Editor M-series Mac: 304 fps, 1% low 17, mem 498/948 MB; screenshot: docs/screenshots/p04-boot-playmode.png)
 - [ ] #5 [P-05] Skrip build dan pasang ke HP
 
 ### Fase 0 · Minggu 3–4: pipeline karakter
