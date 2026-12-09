@@ -14,7 +14,7 @@ Sumber: Page "Desain Game: Kota Kecilku" (https://cursor.com/canvas/store-6ed701
 
 | Kebutuhan | Rekomendasi | Catatan jujur |
 | --- | --- | --- |
-| Pembuat karakter dan baju | UMA 2 (gratis, open source) di satu kerangka bersama | Menggabungkan mesh, tekstur, dan tulang supaya draw call sedikit; slider DNA; resep karakter disimpan sebagai string kecil, cocok untuk multiplayer. Untuk HP: kecilkan atlas tekstur dan kurangi tulang (bone baking via UMA Power Tools). |
+| Pembuat karakter dan baju | UMA 3 (gratis, open source; penerus UMA 2 di Asset Store) di satu kerangka bersama | Menggabungkan mesh, tekstur, dan tulang supaya draw call sedikit; slider DNA; resep karakter disimpan sebagai string kecil, cocok untuk multiplayer. Untuk HP: kecilkan atlas tekstur dan kurangi tulang (bone baking via UMA Power Tools). |
 | Karakter realistis siap pakai | MetaHuman diekspor ke Unity | Lisensi sejak 2025 membolehkan engine lain tanpa royalti di bawah USD 1 juta per tahun. Tapi rig wajahnya berat untuk HP dan butuh penyederhanaan; cocok untuk NPC tetap, bukan pembuat karakter. |
 | Character Creator (Reallusion) | Untuk membuat NPC dan preset | Ekspor ke Unity dengan shader mobile. Pembuatan karakter di dalam game memakai konten Reallusion butuh Enterprise License. |
 | Ready Player Me | Tidak bisa dipakai | Layanan publik ditutup 31 Januari 2026 setelah diakuisisi Netflix. |
@@ -50,7 +50,7 @@ Alur kerja: Claude Code di terminal Debian, tersambung ke Unity Editor dan Blend
 | MCP for Blender (ahujasid) | Agen membuat dan mengedit model di Blender | Repo pindah dari blender-mcp ke mcp-for-blender; perintah lama uvx blender-mcp masih jalan. Mengirim data pemakaian anonim secara default; bisa dimatikan di addon. |
 | character-factory-skills | Contoh pipeline karakter brief → Blender → Unity | Referensi alur kerja dan gate terukur, bukan untuk dipakai langsung: gayanya stilisasi miniatur, memakai Blender 4.5 + MCP for Unity + Tripo, dan bergantung pada toolchain privat. |
 
-> **Realisme datang dari aset:** MCP dan skill mempercepat kerja, tetapi tampilan semi-realistis datang dari aset: UMA 2 untuk karakter dan baju, Mixamo untuk animasi, dan material PBR dari ambientCG serta Poly Haven. Agen tidak bisa menggantikan aset berkualitas.
+> **Realisme datang dari aset:** MCP dan skill mempercepat kerja, tetapi tampilan semi-realistis datang dari aset: UMA 3 untuk karakter dan baju, Mixamo untuk animasi, dan material PBR dari ambientCG serta Poly Haven. Agen tidak bisa menggantikan aset berkualitas.
 
 - [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) — github.com
 - [MCP for Unity (CoplayDev)](https://github.com/CoplayDev/unity-mcp) — github.com

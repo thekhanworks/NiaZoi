@@ -1,18 +1,18 @@
 # Rencana UMA 2 — Prompt #6 [P-06]
 
-Status: **menunggu persetujuan**. Belum ada kode. Prompt lanjutan: #7 (scene uji + 3 baju), #8 (slider DNA + simpan resep), #9 (ukur di HP).
+Status: **disetujui 2026-12-10**. Catatan: di Asset Store kini hanya ada **UMA 3** (penerus UMA 2, publisher sama); yang dipakai UMA 3.1.7. Konsep dan API di rencana ini tetap berlaku. Nama ras UMA 3: "Human Female 3.0" (pengganti HumanFemaleDCS). Prompt lanjutan: #7 (scene uji + 3 baju), #8 (slider DNA + simpan resep), #9 (ukur di HP).
 
 Acuan: docs/tech-stack.md (baris pembuat karakter UMA 2), docs/roadmap.md [RM-02] minggu 3–4, risiko "baju tembus badan", GDD bagian basis karakter.
 
 ## 1. Langkah manual impor UMA 2 (dilakukan kamu di Editor)
 
-1. Buka Unity Asset Store di browser, cari **UMA 2 – Unity Multipurpose Avatar** (gratis, publisher UMA Steering Group), klik **Add to My Assets**.
-2. Di Unity: **Window → Package Manager → My Assets**, cari "UMA 2", klik **Download** lalu **Import**.
+1. Buka Unity Asset Store di browser, cari **UMA 3** (dulu UMA 2) (gratis, publisher UMA Steering Group), klik **Add to My Assets**.
+2. Di Unity: **Window → Package Manager → My Assets**, cari "UMA 3", klik **Download** lalu **Import**.
 3. Di jendela Import: centang semua, **Import**. UMA masuk ke `Assets/UMA/` (di luar `_KotaKecilku`; jangan dipindah — aturan #7).
 4. Kalau muncul dialog API Updater atau "Enable new Input System backends", pilih **Yes/Go Ahead** (Input System sudah aktif; jangan matikan).
 5. URP: UMA bawaannya memakai shader Built-in, jadi karakter bisa pink. Ikuti README/menu UMA untuk URP (paket material URP yang disertakan UMA, impor lalu jalankan konversi). Kalau masih pink, laporkan nama shader yang pink; Claude pakai pola [FX] yang sesuai.
 6. Buka **UMA → Global Library**, klik **Rebuild From Project** (mengisi index slot, overlay, ras, resep).
-7. Tunggu kompilasi selesai, pastikan Console tanpa error merah, lalu balas "UMA 2 sudah saya impor" (versi UMA yang terpasang juga dicatat bila terlihat di Package Manager).
+7. Tunggu kompilasi selesai, pastikan Console tanpa error merah, lalu balas "UMA sudah saya impor" (versi UMA yang terpasang juga dicatat bila terlihat di Package Manager).
 
 ## 2. Konsep yang dipakai
 

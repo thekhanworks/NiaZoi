@@ -1,0 +1,17 @@
+{
+    "name": "SMCity.Test",
+    "rootNamespace": "SMCity.Test",
+    "references": [
+        "UMA_Core",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -47,3 +47,13 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
 2. Ambil konteks UMA dari tech-stack, roadmap [RM-02] minggu 3–4, risiko baju tembus, GDD basis karakter.
 3. Tulis docs/rencana-uma.md: impor manual, DCA, wardrobe recipe, DNA, resep string, atlas/generator Android, kurangi tulang, rencana file dan scene Test_UMA.
 4. Tandai #6 (menunggu jawaban), tulis PERTANYAAN persetujuan, berhenti tanpa centang.
+
+### prompt #7 — 2026-12-10
+1. Cek prasyarat: Assets/UMA ada (UMA 3.1.7), indeks berisi ras "Human Female 3.0", shader URP UMA3, Console tanpa error.
+2. Prefab variant Prefabs/UMA/UMA_GLIB_Mobile.prefab: atlas 1024 (editor juga), convertRenderTexture on, mipmaps on, fitAtlas on.
+3. Scripts/Test/UmaWardrobeTest.cs: 3 baju (Kaos, Olahraga, Gaun) dari wardrobe recipe bawaan UMA 3; tiap tombol → SetSlot per slot lalu BuildCharacter.
+4. Scripts/Test/OrbitCameraTest.cs: seret jari/mouse memutar kamera (Input System).
+5. UI Toolkit: Settings/UI/Test_UMA.uxml + .uss + PanelSettings, 3 tombol besar.
+6. Scenes/Test_UMA.unity: UMA_GLIB_Mobile, Character (DCA, ras Human Female 3.0, tanpa walker acak), kamera, cahaya, lantai, UIDocument, FpsOverlay.
+7. PlayMode test Tests/PlayMode/UmaWardrobeTests.cs: tiap baju terpasang di slot yang benar.
+8. Play Mode: klik tiap tombol, screenshot docs/screenshots/p07-*.png, cek Console.

@@ -1,12 +1,12 @@
 ---
 name: character-pipeline
-description: Pipeline karakter dan aset 3D SM City (UMA 2, Mixamo, Blender MCP, glTFast, material PBR). Pakai saat prompt menyentuh karakter, baju/wardrobe, DNA, animasi, impor model, atau tekstur.
+description: Pipeline karakter dan aset 3D SM City (UMA 3, Mixamo, Blender MCP, glTFast, material PBR). Pakai saat prompt menyentuh karakter, baju/wardrobe, DNA, animasi, impor model, atau tekstur.
 ---
 
 # Pipeline karakter dan aset — SM City
 
 ## Karakter
-- UMA 2: DynamicCharacterAvatar, wardrobe recipe, DNA; satu kerangka bersama untuk semua usia.
+- UMA 3 (3.1.7, Assets/UMA; penerus UMA 2, API sama): DynamicCharacterAvatar, ras "Human Female 3.0"/"Human Male 3.0", wardrobe recipe, DNA; satu kerangka bersama untuk semua usia.
 - Atlas tekstur UMA maks 1024 di setelan Sedang.
 - Resep karakter disimpan lokal (lihat ProfileStore bila sudah ada).
 

@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <!-- Layar uji UMA: 3 tombol baju besar di bawah, ramah anak -->
+    <Style src="Test_UMA.uss" />
+    <ui:VisualElement name="root" class="screen" picking-mode="Ignore">
+        <ui:VisualElement name="outfit-bar" class="outfit-bar" picking-mode="Ignore">
+            <ui:Button name="btn-outfit-0" text="Baju 1" class="outfit-button" />
+            <ui:Button name="btn-outfit-1" text="Baju 2" class="outfit-button" />
+            <ui:Button name="btn-outfit-2" text="Baju 3" class="outfit-button" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
