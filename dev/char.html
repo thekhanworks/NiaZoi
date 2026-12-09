@@ -1,0 +1,31 @@
+<!doctype html><html><body style="margin:0;overflow:hidden"><canvas id="c" style="width:100vw;height:100vh;display:block"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { Graphics } from '/src/engine/graphics.js';
+import { loadCharacterBase, Character } from '/src/char/character.js';
+import { makeProfile } from '/src/game/save.js';
+const g = new Graphics(document.getElementById('c'));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40,40), new THREE.MeshStandardMaterial({color:0x777766, roughness:0.9}));
+ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; g.scene.add(ground);
+await loadCharacterBase();
+const params = new URLSearchParams(location.search);
+const specs = [
+ { name:'Ayah', birthYear:1988, appearance:{skin:'#c18a63', hairStyle:'pendek', hairColor:'#1b1210'}, outfit:{atasan:'kemeja_kantor', bawahan:'celana_kantor', sepatu:'pantofel'} },
+ { name:'Bunda', birthYear:1990, appearance:{skin:'#eac0a0', hairStyle:'panjang', hairColor:'#3b2416'}, outfit:{atasan:'gaun_pesta', bawahan:'rok_merah', sepatu:'sepatu_pesta'} },
+ { name:'Khanha', birthYear:2022, appearance:{skin:'#d9a57e', hairStyle:'kuncir', hairColor:'#3b2416'}, outfit:{atasan:'kaus_bintang', bawahan:'celana_pendek', sepatu:'sneakers', topi:'topi_baseball'} },
+ { name:'Kakak', birthYear:2014, appearance:{skin:'#9c6644', hairStyle:'keriting', hairColor:'#1b1210'}, outfit:{atasan:'jaket_hujan', bawahan:'celana_jeans', sepatu:'sepatu_bot', topi:'kupluk'} },
+ { name:'Nenek', birthYear:1955, appearance:{skin:'#eac0a0', hairStyle:'sanggul', hairColor:'#8c8c8c'}, outfit:{atasan:'kebaya', bawahan:'batik', sepatu:'sandal'} },
+];
+const chars = specs.map((s,i)=>{ const c = new Character(makeProfile(s)); c.group.position.set((i-2)*1.1,0,0); g.scene.add(c.group); return c; });
+const anim = params.get('anim') || 'Idle_Loop';
+chars.forEach(c=>c.play(anim));
+const cam = params.get('cam') || 'front';
+if (cam==='front') { g.camera.position.set(0,1.3,5.2); g.camera.lookAt(0,0.95,0); }
+if (cam==='face') { g.camera.position.set(Number(params.get('x')||-1.1),1.62,1.0); g.camera.lookAt(Number(params.get('x')||-1.1),1.55,0); }
+if (cam==='side') { g.camera.position.set(5,1.3,0.5); g.camera.lookAt(0,0.95,0); }
+g.setWeather('cerah'); if (params.get('ed')) g.tune.exposureDay=+params.get('ed'); if (params.get('env')) g.tune.envDay=+params.get('env'); if (params.get('q')) g.setQuality(params.get('q')); if (params.get('noao')) g.gtao.enabled=false; if (params.get('nobloom')) g.bloom.enabled=false;
+const t = new THREE.Timer();
+let frames=0;
+g.renderer.setAnimationLoop(()=>{ t.update(); const dt=Math.min(t.getDelta(),0.1); chars.forEach(c=>c.update(dt)); g.updateSun(Number(params.get('hour')||10), new THREE.Vector3()); g.update(dt,new THREE.Vector3()); g.render(); frames++; window.frames2=frames; });
+Object.assign(window,{renderer:g.renderer, scene:g.scene, chars});
+</script></body></html>
