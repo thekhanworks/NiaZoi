@@ -1,0 +1,116 @@
+# Progress — Kota Kecilku
+
+Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan commit hash di belakangnya.
+
+## Fase
+
+- [ ] Fase 0 · Uji teknis 3D (kriteria: docs/roadmap.md [RM-01.F0])
+- [ ] Fase 1 · MVP playable ([RM-01.F1])
+- [ ] Fase 2 · Mic dan English ([RM-01.F2])
+- [ ] Fase 3 · Gerak, AR, dan 4D ([RM-01.F3])
+- [ ] Fase 4 · Multiplayer bertingkat usia ([RM-01.F4])
+- [ ] Fase 5 · Ekstra ([RM-01.F5])
+
+## Prompt
+
+### Fase 0 · Minggu 1–2: setup
+
+- [ ] #1 [P-01] Struktur proyek dan Git
+- [ ] #2 [P-02] Cek koneksi MCP dan proyek
+- [ ] #3 [P-03] Player Settings Android
+- [ ] #4 [P-04] Scene Boot dan overlay FPS
+- [ ] #5 [P-05] Skrip build dan pasang ke HP
+
+### Fase 0 · Minggu 3–4: pipeline karakter
+
+- [ ] #6 [P-06] Rencana UMA 2 (plan dulu)
+- [ ] #7 [P-07] Scene uji UMA dan 3 baju
+- [ ] #8 [P-08] Slider DNA dan simpan resep
+- [ ] #9 [P-09] Ukur UMA di HP
+- [ ] #10 [P-10] Pembanding MetaHuman (opsional)
+- [ ] #11 [P-11] Animasi Mixamo
+- [ ] #12 [P-12] Blender ke Unity
+
+### Fase 0 · Minggu 5–6: ruangan dan kualitas
+
+- [ ] #13 [P-13] Kamar dengan lighting dipanggang
+- [ ] #14 [P-14] Tiga setelan kualitas
+- [ ] #15 [P-15] Profiling di HP
+
+### Fase 0 · Minggu 7–8: keputusan
+
+- [ ] #16 [P-16] Keputusan Fase 0
+- [ ] #17 [P-17] Data bab, profil usia, dan baju
+
+### Fase 1 · Minggu 9–12: pembuat karakter
+
+- [ ] #18 [P-18] Rencana pembuat karakter (plan dulu)
+- [ ] #19 [P-19] ProfileStore
+- [ ] #20 [P-20] UI pembuat karakter
+- [ ] #21 [P-21] Kontrol sentuh kamera
+- [ ] #22 [P-22] Layar usia dan parent gate
+
+### Fase 1 · Minggu 13–16: ganti baju 3D
+
+- [ ] #23 [P-23] Rencana lemari (plan dulu)
+- [ ] #24 [P-24] WardrobeController
+- [ ] #25 [P-25] 30 baju dan screenshot otomatis
+- [ ] #26 [P-26] Perbaiki baju tembus
+- [ ] #27 [P-27] Penilai baju dan reaksi
+
+### Fase 1 · Minggu 17–20: rumah, kota, rutinitas
+
+- [ ] #28 [P-28] Rencana area kota (plan dulu)
+- [ ] #29 [P-29] Empat area dan AreaLoader
+- [ ] #30 [P-30] Jam asli dan rutinitas harian
+- [ ] #31 [P-31] Kebutuhan karakter
+- [ ] #32 [P-32] Jalan dan interaksi objek
+
+### Fase 1 · Minggu 21–24: bab cerita
+
+- [ ] #33 [P-33] Rencana ChapterRunner (plan dulu)
+- [ ] #34 [P-34] Implementasi ChapterRunner
+- [ ] #35 [P-35] Tiga bab dan NPC
+- [ ] #36 [P-36] Varian hari kerja dewasa
+
+### Fase 1 · Minggu 25–28: matematika semua umur
+
+- [ ] #37 [P-37] Rencana kerangka mini game (plan dulu)
+- [ ] #38 [P-38] Hitung benda dan pola (3–6)
+- [ ] #39 [P-39] Bayar koin pas dan pasangan sepatu (3–6)
+- [ ] #40 [P-40] Kasir kembalian dan luas-keliling (7–12)
+- [ ] #41 [P-41] Diskon bertingkat dan cicilan (13+)
+- [ ] #42 [P-42] Combo, karier, dan promosi
+
+### Fase 1 · Minggu 29–31: ekonomi
+
+- [ ] #43 [P-43] Dompet, dana keluarga, celengan
+- [ ] #44 [P-44] Toko dengan aturan usia
+- [ ] #45 [P-45] Grid dekorasi rumah
+- [ ] #46 [P-46] Simulasi keseimbangan ekonomi
+
+### Fase 1 · Minggu 32–33: keamanan dan offline
+
+- [ ] #47 [P-47] Batas waktu dan karakter tidur
+- [ ] #48 [P-48] Ganti profil keluarga
+- [ ] #49 [P-49] Audit offline dan privasi
+
+### Fase 1 · Minggu 34–36: polish dan rilis
+
+- [ ] #50 [P-50] Pipeline suara
+- [ ] #51 [P-51] Optimasi di HP murah
+- [ ] #52 [P-52] Log playtest lokal
+- [ ] #53 [P-53] Build rilis dan cek kriteria
+
+## Kriteria Fase 1 (dari docs/roadmap.md)
+
+- [ ] Anak 4 tahun bisa memainkan satu hari penuh tanpa membaca; orang dewasa bisa memainkan hari kerja dengan soal setingkatnya.
+- [ ] Pembuat karakter dengan slider dan minimal 30 baju, tersimpan per profil.
+- [ ] Rumah plus 3 lokasi kota (toko, sekolah atau kantor, taman), minimal 3 bab cerita.
+- [ ] Minimal 8 mini game matematika yang menyesuaikan dari hitung 1–5 sampai cicilan.
+- [ ] Profil keluarga, layar usia, parent gate, dan batas waktu main berfungsi.
+- [ ] Berjalan penuh dalam mode pesawat, target 60 fps (minimum 30) di setelan Sedang pada HP target, tanpa crash selama 3 sesi playtest.
+
+## Catatan
+
+- (kosong)
