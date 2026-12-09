@@ -19,7 +19,7 @@ Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan c
 - [x] #2 [P-02] Cek koneksi MCP dan proyek — 2026-12-09 · 029db61 (laporan MCP: Unity 6000.3.30f1, URP PC_RPAsset, Android aktif, 46 package)
 - [x] #3 [P-03] Player Settings Android — 2026-12-09 · 521ca2e (screenshot: docs/screenshots/p03-*.png)
 - [x] #4 [P-04] Scene Boot dan overlay FPS — 2026-12-09 · e747a77 (Editor M-series Mac: 304 fps, 1% low 17, mem 498/948 MB; screenshot: docs/screenshots/p04-boot-playmode.png)
-- [ ] #5 [P-05] Skrip build dan pasang ke HP
+- [ ] #5 [P-05] Skrip build dan pasang ke HP (menunggu jawaban)
 
 ### Fase 0 · Minggu 3–4: pipeline karakter
 
@@ -118,6 +118,7 @@ Format: `- <tanggal> · prompt #N · <keputusan> · alasan: <alasan>`
 - 2026-12-09 · setup · Auto-run lewat scripts/run-prompts.sh, satu sesi baru per prompt, model dipilih per kata kunci · alasan: hemat token dan konteks bersih per prompt.
 - 2026-12-09 · setup · Kata kunci Opus ditambah "privasi" dan "parent"; prompt butuh HP dideteksi dari adb/logcat/"di/ke HP" · alasan: parent gate dan audit privasi termasuk keamanan anak; prompt HP tidak bisa lulus tanpa perangkat.
 - 2026-12-09 · setup · Commit per prompt memakai format "prompt #N: <judul>" (menggantikan "fase1: ...") · alasan: instruksi setup hemat token.
+- 2026-12-09 · prompt #5 · Build dev menghasilkan APK (buildAppBundle=false) ke Builds/ yang di-.gitignore; docs/build.md memuat perintah adb Debian sesuai prompt plus catatan path adb macOS · alasan: adb install butuh APK, dan laptop sekarang macOS dengan adb belum di PATH.
 
 ## Catatan
 

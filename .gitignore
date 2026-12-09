@@ -53,3 +53,6 @@ crashlytics-build.properties
 scripts/.run.lock
 docs/runs/
 *.bak-20[0-9][0-9][0-9][0-9][0-9][0-9]
+
+# Hasil build Android (prompt #5)
+/[Bb]uilds/
