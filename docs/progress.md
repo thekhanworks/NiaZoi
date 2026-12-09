@@ -19,7 +19,7 @@ Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan c
 - [x] #2 [P-02] Cek koneksi MCP dan proyek — 2026-12-09 · 029db61 (laporan MCP: Unity 6000.3.30f1, URP PC_RPAsset, Android aktif, 46 package)
 - [x] #3 [P-03] Player Settings Android — 2026-12-09 · 521ca2e (screenshot: docs/screenshots/p03-*.png)
 - [x] #4 [P-04] Scene Boot dan overlay FPS — 2026-12-09 · e747a77 (Editor M-series Mac: 304 fps, 1% low 17, mem 498/948 MB; screenshot: docs/screenshots/p04-boot-playmode.png)
-- [ ] #5 [P-05] Skrip build dan pasang ke HP (menunggu jawaban)
+- [x] #5 [P-05] Skrip build dan pasang ke HP — 2026-12-10 · 1b64831 (SM-N950F Note 8: 30 fps [batas bawaan], 1% low 29,8, mem 124/229 MB; screenshot: docs/screenshots/p05-hp-overlay.png; docs/perangkat.md)
 
 ### Fase 0 · Minggu 3–4: pipeline karakter
 
