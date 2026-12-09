@@ -16,7 +16,7 @@ Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan c
 ### Fase 0 · Minggu 1–2: setup
 
 - [x] #1 [P-01] Struktur proyek dan Git — 2026-12-09 · e909562 (screenshot: docs/screenshots/p01-project-window.png)
-- [ ] #2 [P-02] Cek koneksi MCP dan proyek
+- [x] #2 [P-02] Cek koneksi MCP dan proyek — 2026-12-09 · 029db61 (laporan MCP: Unity 6000.3.30f1, URP PC_RPAsset, Android aktif, 46 package)
 - [ ] #3 [P-03] Player Settings Android
 - [ ] #4 [P-04] Scene Boot dan overlay FPS
 - [ ] #5 [P-05] Skrip build dan pasang ke HP
