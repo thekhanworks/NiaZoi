@@ -1,5 +1,14 @@
 # Build dan pasang ke HP (prompt #5)
 
+## Prasyarat: UMA 3 (tidak ada di git)
+
+`Assets/UMA/` (UMA 3.1.7, 939 MB) di-.gitignore. Setelah clone baru, sebelum membuka scene Test_UMA atau build:
+1. Buka proyek di Unity 6000.3.30f1. Error referensi skrip di Test_UMA wajar sampai UMA terimpor.
+2. Window → Package Management → My Assets → **UMA 3** (UMA Steering Group, gratis) → Download → Import → Import.
+3. Pastikan versinya 3.1.7 (lihat `Assets/UMA/CHANGELOG.md`); versi lain bisa mengubah nama recipe/ras.
+4. UMA → Global Library → Rebuild From Project.
+5. Kalau impor menghapus preload `InputSystem_Actions` (Player Settings → Other → Preloaded Assets), kembalikan, lalu `git status` harus bersih di ProjectSettings.
+
 ## Build APK dev
 - Di Unity: menu **KotaKecilku → Build Android Dev**.
 - Hasil: `Builds/KotaKecilku-dev.apk` (Development Build, Autoconnect Profiler). Folder `Builds/` tidak masuk git.

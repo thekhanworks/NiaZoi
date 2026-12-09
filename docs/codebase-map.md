@@ -21,7 +21,7 @@ Terakhir diperbarui: 2026-12-10 (setelah prompt #7).
 - Packages/manifest.json — termasuk com.coplaydev.unity-mcp v10.3.0
 - ProjectSettings/ — package com.khanha.smcity, IL2CPP, ARM64, min API 26, landscape (prompt #3)
 - Builds/ (di-.gitignore) — hasil APK
-- Assets/UMA/ — UMA 3.1.7 dari Asset Store (939 MB, belum di git; jangan diubah/dipindah)
+- Assets/UMA/ — UMA 3.1.7 dari Asset Store (939 MB, di-.gitignore, impor ulang: docs/build.md; jangan diubah/dipindah)
 
 ## Prototipe web lama (three.js + Vite + Electron) — referensi, bukan target
 - src/{char,core,engine,game,minigames,sim,ui,world}, main.js

@@ -132,6 +132,9 @@ Format: `- <tanggal> · prompt #N · <keputusan> · alasan: <alasan>`
 - 2026-12-10 · prompt #7 · Namespace skrip baru SMCity.Test dengan asmdef sendiri (SMCity.Test, SMCity.Tests.PlayMode) · alasan: ikut FpsOverlay (SMCity.DebugTools) dan supaya bisa dites PlayMode.
 - 2026-12-10 · prompt #7 · Scene uji dibangun lewat Unity MCP (execute_code), tidak lewat ProjectSettings; Test_UMA belum dimasukkan ke Build Settings · alasan: ProjectSettings hanya diubah bila prompt meminta; masuk build di prompt #9.
 
+- 2026-12-10 · prompt #7 · Assets/UMA (939 MB) tidak di git; impor ulang UMA 3.1.7 per docs/build.md · alasan: repo tetap kecil, disetujui pengguna.
+- 2026-12-10 · prompt #7 · Perubahan ProjectSettings dari impor UMA: tag UMAKeepChain/UMAIgnore disimpan, preload InputSystem_Actions dikembalikan; Enter Play Mode Options sudah kembali ke nilai lama sendiri (tidak ada perubahan) · alasan: tag dibutuhkan UMA, disetujui pengguna.
+
 ## Catatan
 
 - (kosong)

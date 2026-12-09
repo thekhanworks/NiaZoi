@@ -56,3 +56,7 @@ docs/runs/
 
 # Hasil build Android (prompt #5)
 /[Bb]uilds/
+
+# ---- UMA 3 dari Asset Store (939 MB): tidak di git, impor ulang lihat docs/build.md ----
+/[Aa]ssets/UMA/
+/[Aa]ssets/UMA.meta
