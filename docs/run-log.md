@@ -14,6 +14,8 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
   5. Balas di sini: model HP, RAM, dan angka fps/1% low/memori dari overlay (atau foto layar). Claude lalu menulis docs/perangkat.md dan mencentang #5.
   - Jawaban 2026-12-10: HP SM-N950F tersambung; build lewat menu (SDK API 37 di-update lewat dialog Unity); APK dipasang dan diuji Claude lewat adb.
 
+- [ ] prompt #6: Rencana UMA 2 ada di docs/rencana-uma.md. Mohon setujui (atau koreksi) 4 poin di bagian 7: ras uji HumanFemaleDCS, UI Toolkit, tanpa Addressables di Fase 0, format simpan compressed AvatarDefinition. Lalu impor UMA 2 dari Asset Store sesuai bagian 1 sebelum prompt #7.
+
 ## BUTUH BANTUAN
 
 ## Riwayat
@@ -35,3 +37,9 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
 6. Hasil: `adb devices` kosong → Cek berhasil butuh HP; ditulis di PERTANYAAN, prompt #5 belum dicentang.
 7. Lanjutan 2026-12-10: dialog "Android SDK is missing platform API 37" → Update Android SDK. Build sukses 259 dtk, APK 42,9 MB.
 8. adb install sukses di SM-N950F (Android 9, Mali-G71, Vulkan). Screenshot adb: FPS 30,0 · 1% low 29,8 · Mem 124/229 MB → docs/perangkat.md. Log ukuran APK di BuildAndroid diperbaiki (dulu menulis totalSize 765,5 MB).
+
+### prompt #6 — 2026-12-10
+1. Baca P-06 + Cek berhasil (docs/rencana-uma.md ada, tanpa kode baru).
+2. Ambil konteks UMA dari tech-stack, roadmap [RM-02] minggu 3–4, risiko baju tembus, GDD basis karakter.
+3. Tulis docs/rencana-uma.md: impor manual, DCA, wardrobe recipe, DNA, resep string, atlas/generator Android, kurangi tulang, rencana file dan scene Test_UMA.
+4. Tandai #6 (menunggu jawaban), tulis PERTANYAAN persetujuan, berhenti tanpa centang.

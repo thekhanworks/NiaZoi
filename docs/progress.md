@@ -23,7 +23,7 @@ Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan c
 
 ### Fase 0 · Minggu 3–4: pipeline karakter
 
-- [ ] #6 [P-06] Rencana UMA 2 (plan dulu)
+- [ ] #6 [P-06] Rencana UMA 2 (plan dulu) (menunggu jawaban)
 - [ ] #7 [P-07] Scene uji UMA dan 3 baju
 - [ ] #8 [P-08] Slider DNA dan simpan resep
 - [ ] #9 [P-09] Ukur UMA di HP
