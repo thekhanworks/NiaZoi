@@ -16,6 +16,7 @@ Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan c
 ### Fase 0 · Minggu 1–2: setup
 
 - [ ] #1 [P-01] Struktur proyek dan Git
+  - 2026-12-09 · 9852bc8 · sebagian: folder, .gitignore, .gitattributes LFS sudah; git status bersih dan `git lfs track` lulus. Belum: screenshot Project window lewat Unity MCP (butuh Unity Editor di komputer Khanha).
 - [ ] #2 [P-02] Cek koneksi MCP dan proyek
 - [ ] #3 [P-03] Player Settings Android
 - [ ] #4 [P-04] Scene Boot dan overlay FPS
