@@ -48,3 +48,8 @@ crashlytics-build.properties
 /[Aa]ssets/[Ss]treamingAssets/aa/*
 *.slnx
 .vscode/
+
+# auto-run (setup hemat token)
+scripts/.run.lock
+docs/runs/
+*.bak-20[0-9][0-9][0-9][0-9][0-9][0-9]

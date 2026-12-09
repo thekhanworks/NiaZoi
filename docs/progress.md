@@ -111,6 +111,14 @@ Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan c
 - [ ] Profil keluarga, layar usia, parent gate, dan batas waktu main berfungsi.
 - [ ] Berjalan penuh dalam mode pesawat, target 60 fps (minimum 30) di setelan Sedang pada HP target, tanpa crash selama 3 sesi playtest.
 
+## Keputusan
+
+Format: `- <tanggal> · prompt #N · <keputusan> · alasan: <alasan>`
+
+- 2026-12-09 · setup · Auto-run lewat scripts/run-prompts.sh, satu sesi baru per prompt, model dipilih per kata kunci · alasan: hemat token dan konteks bersih per prompt.
+- 2026-12-09 · setup · Kata kunci Opus ditambah "privasi" dan "parent"; prompt butuh HP dideteksi dari adb/logcat/"di/ke HP" · alasan: parent gate dan audit privasi termasuk keamanan anak; prompt HP tidak bisa lulus tanpa perangkat.
+- 2026-12-09 · setup · Commit per prompt memakai format "prompt #N: <judul>" (menggantikan "fase1: ...") · alasan: instruksi setup hemat token.
+
 ## Catatan
 
 - (kosong)
