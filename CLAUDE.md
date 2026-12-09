@@ -42,6 +42,6 @@ SM City (nama kerja lama: Kota Kecilku) adalah game life-sim 3D di Unity 6 LTS (
 - Jangan baca file > 400 baris utuh: rg dulu, lalu baca rentang barisnya.
 - Jangan baca ulang file yang baru kamu tulis, kecuali untuk debugging.
 - Tugas ringan (cari file, cek compile, jalankan tes, ringkas log) → subagent model haiku/sonnet yang mengembalikan ringkasan pendek.
-- Jawaban chat ringkas. Penjelasan panjang hanya di docs/run-log.md bila perlu.
+- Jawaban chat ringkas dan selalu dalam Bahasa Indonesia (termasuk penjelasan dan langkah manual). Penjelasan panjang hanya di docs/run-log.md bila perlu.
 - docs/codebase-map.md (maks 80 baris): struktur folder, scene, script utama. Perbarui tiap selesai prompt.
 - Jangan baca Library/, Temp/, Logs/, obj/, Build(s)/, UserSettings/ atau file biner (png, fbx, glb, apk, wav, ...).
