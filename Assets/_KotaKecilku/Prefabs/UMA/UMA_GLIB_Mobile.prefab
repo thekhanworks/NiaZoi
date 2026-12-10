@@ -64,6 +64,14 @@ PrefabInstance:
       propertyPath: editorAtlasResolution
       value: 1024
       objectReference: {fileID: 0}
+    - target: {fileID: 7066486438860346000, guid: a54fde34eec40964b94d71ee0aba9889, type: 3}
+      propertyPath: ScaleGPUMemoryCutoffMB
+      value: 512
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066486438860346000, guid: a54fde34eec40964b94d71ee0aba9889, type: 3}
+      propertyPath: ScaleSystemMemoryCutoffMB
+      value: 3072
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
