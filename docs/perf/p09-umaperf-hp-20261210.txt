@@ -1,0 +1,43 @@
+[UmaPerf] device model=samsung SM-N950F gpu=Mali-G71 api=Vulkan ram=5339MB vram=5300MB screen=2220x1080 quality=Mobile
+[UmaPerf] build first ms=12510 (scene mulai → karakter jadi)
+SMCity.Test.UmaPerfProbe:OnBuilt(UMAData)
+[UmaPerf] uma bones=267 verts=33306 materials=12 atlas=1024x1024 atlas=1024x1024 atlas=1024x1024 atlas=1024x1024 atlas=1024x1024 atlas=512x512 atlas=1024x1024
+SMCity.Test.UmaPerfProbe:LogUmaStats()
+SMCity.Test.UmaPerfProbe:OnBuilt(UMAData)
+[UmaPerf] frame fps=0.1 low1=0.1 drawCalls=0 batches=0 setPass=0 tris=0 memTotal=2209MB tex=1619MB mesh=4MB
+SMCity.Test.UmaPerfProbe:LogFrameReport()
+[UmaPerf] frame fps=0.8 low1=0.2 drawCalls=30 batches=30 setPass=22 tris=113841 memTotal=2479MB tex=1917MB mesh=4MB
+SMCity.Test.UmaPerfProbe:LogFrameReport()
+[UmaPerf] frame fps=19.1 low1=0.6 drawCalls=30 batches=30 setPass=22 tris=113843 memTotal=1988MB tex=1619MB mesh=4MB
+SMCity.Test.UmaPerfProbe:LogFrameReport()
+[UmaPerf] build outfit0 ms=294 frames=1
+[UmaPerf] build outfit1 ms=113 frames=1
+[UmaPerf] build outfit2 ms=72 frames=1
+[UmaPerf] build dna ms=72 frames=1
+[UmaPerf] build outfit0 ms=83 frames=1
+[UmaPerf] build outfit1 ms=70 frames=1
+[UmaPerf] build outfit2 ms=78 frames=1
+[UmaPerf] build dna ms=67 frames=1
+[UmaPerf] frame fps=27.4 low1=4.6 drawCalls=30 batches=30 setPass=22 tris=123381 memTotal=2011MB tex=1619MB mesh=4MB
+SMCity.Test.UmaPerfProbe:LogFrameReport()
+[UmaPerf] build outfit0 ms=77 frames=1
+[UmaPerf] build outfit1 ms=91 frames=1
+[UmaPerf] build outfit2 ms=83 frames=1
+[UmaPerf] build dna ms=76 frames=1
+[UmaPerf] summary outfit(BuildCharacter penuh) n=9 min=70ms avg=107ms max=294ms | dna(BuildCharacter tanpa atlas) n=3 min=67ms avg=72ms max=76ms
+[UmaPerf] uma bones=267 verts=35695 materials=12 atlas=1024x1024 atlas=1024x1024 atlas=1024x1024 atlas=1024x1024 atlas=1024x1024 atlas=512x512 atlas=1024x1024
+SMCity.Test.UmaPerfProbe:LogUmaStats()
+[UmaPerf] frame fps=29.1 low1=15.0 drawCalls=30 batches=30 setPass=22 tris=123381 memTotal=2008MB tex=1619MB mesh=4MB
+SMCity.Test.UmaPerfProbe:LogFrameReport()
+[UmaPerf] frame fps=30.0 low1=29.1 drawCalls=30 batches=30 setPass=22 tris=123381 memTotal=2008MB tex=1619MB mesh=4MB
+SMCity.Test.UmaPerfProbe:LogFrameReport()
+[UmaPerf] frame fps=30.0 low1=28.5 drawCalls=30 batches=30 setPass=22 tris=123383 memTotal=2009MB tex=1619MB mesh=4MB
+SMCity.Test.UmaPerfProbe:LogFrameReport()
+[UmaPerf] frame fps=30.0 low1=28.2 drawCalls=30 batches=30 setPass=22 tris=123383 memTotal=2009MB tex=1619MB mesh=4MB
+SMCity.Test.UmaPerfProbe:LogFrameReport()
+[UmaPerf] frame fps=30.0 low1=28.7 drawCalls=30 batches=30 setPass=22 tris=123383 memTotal=2010MB tex=1619MB mesh=4MB
+SMCity.Test.UmaPerfProbe:LogFrameReport()
+[UmaPerf] frame fps=30.0 low1=29.5 drawCalls=30 batches=30 setPass=22 tris=123383 memTotal=2010MB tex=1619MB mesh=4MB
+SMCity.Test.UmaPerfProbe:LogFrameReport()
+[UmaPerf] frame fps=30.0 low1=28.9 drawCalls=30 batches=30 setPass=22 tris=123383 memTotal=2010MB tex=1619MB mesh=4MB
+SMCity.Test.UmaPerfProbe:LogFrameReport()

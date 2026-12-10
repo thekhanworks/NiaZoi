@@ -28,7 +28,8 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
 
 ## BUTUH BANTUAN
 
-- [ ] prompt #9: HP tidak terlihat oleh Mac (2026-12-10): `adb devices` kosong dan macOS tidak melihat perangkat USB apa pun. Langkah: pakai kabel USB data (bukan kabel cas saja), colok langsung ke Mac (bukan lewat hub), buka kunci HP, pilih mode USB "Transfer file", setujui "Izinkan USB debugging". Cek: `~/Library/Android/sdk/platform-tools/adb devices -l` menampilkan `device`. APK siap: Builds/KotaKecilku-uma-dev.apk (commit 6c0df5d).
+- [x] prompt #9: HP tidak terlihat oleh Mac (2026-12-10): `adb devices` kosong dan macOS tidak melihat perangkat USB apa pun. Langkah: pakai kabel USB data (bukan kabel cas saja), colok langsung ke Mac (bukan lewat hub), buka kunci HP, pilih mode USB "Transfer file", setujui "Izinkan USB debugging". Cek: `~/Library/Android/sdk/platform-tools/adb devices -l` menampilkan `device`. APK siap: Builds/KotaKecilku-uma-dev.apk (commit 6c0df5d).
+  - Jawaban 2026-12-10: HP tersambung, adb melihat SM-N950F.
 
 ## Riwayat
 
@@ -77,10 +78,12 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
 - Hasil: SMCity.Tests.PlayMode 2/2 lulus (UmaRecipeTests + UmaWardrobeTests). Lewat UI: slider ke 0,8/0,8/0,7/0,8 → Simpan → reset 0,5 → Muat → DNA dan slider kembali 0,8/0,8/0,7/0,8. Console 0 error (2 warning Metal "memoryless"). Screenshot: docs/screenshots/p08-sebelum-slider.png, p08-sesudah-slider.png, p08-setelah-muat.png.
 - Catatan: rentang slider dibatasi 0,2–0,8 (di 1,0 kepala keluar bingkai dan kulit tembus baju); di Berat 0,8 masih ada sedikit kulit tembus di pinggang celana pendek — perlu diatasi saat menyusun baju final (hide/occlusion). Unity harus fokus atau runInBackground dinyalakan sementara saat screenshot lewat MCP, kalau tidak frame berhenti. Test runner mengubah m_EnterPlayModeOptions di EditorSettings; dikembalikan, tidak di-commit. Fps Editor bukan angka HP.
 
-### prompt #9 — 2026-12-10 (berjalan)
+### prompt #9 — 2026-12-10
 1. Baca P-09 + Cek berhasil (tabel dari HP asli).
 2. UMA_GLIB_Mobile: atlas 1024, skala 1 (Editor juga), skala otomatis untuk RAM < 3072 MB / GPU < 512 MB.
 3. Test_UMA masuk Build Settings; menu KotaKecilku/Build Android Dev (Test_UMA) → Builds/KotaKecilku-uma-dev.apk (Test_UMA scene pertama).
 4. Scripts/Test/UmaPerfProbe.cs: log [UmaPerf] fps/1% low, draw call/batch/SetPass/segitiga, memori (ProfilerRecorder), waktu BuildCharacter (baju dan DNA, 3 putaran), tulang/vertex/atlas. Diuji di Editor: jalan, tanpa error.
 5. docs/anggaran-performa.md: cara ukur + tabel (kolom HP kosong) + ukuran build.
 - Hasil sementara: build APK sukses (449,9 MB, naik dari 42,9 MB karena isi UMA); build lama (±2,4 jam) karena Unity tidak fokus saat build lewat MCP. HP belum terdeteksi → BUTUH BANTUAN.
+6. adb install KotaKecilku-uma-dev.apk ke SM-N950F, jalankan 75 dtk, baca log [UmaPerf] (disimpan di docs/perf/p09-umaperf-hp-20261210.txt), dumpsys meminfo, screencap docs/screenshots/p09-hp-test-uma.png.
+- Hasil HP: fps 30,0 (terkunci, targetFrameRate belum diatur), 1% low 28–29,5; draw call 30, SetPass 22, segitiga ±123 rb; karakter pertama 12,5 dtk; BuildCharacter baju rata 107 ms (maks 294), DNA rata 72 ms; memori Unity 2 010 MB (tekstur 1 619 MB), PSS Android 1 583 MB; 267 tulang, 12 material, atlas 1024. Rekomendasi di docs/anggaran-performa.md (pangkas isi UMA, targetFrameRate 60, kurangi material/tulang, slider DNA bangun saat dilepas). Ruang simpan HP 97% penuh.
