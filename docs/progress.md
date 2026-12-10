@@ -25,7 +25,7 @@ Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan c
 
 - [x] #6 [P-06] Rencana UMA 2 (plan dulu) — 2026-12-10 · bb174da (docs/rencana-uma.md, disetujui)
 - [x] #7 [P-07] Scene uji UMA dan 3 baju — 2026-12-10 · 4a456fb (screenshot: docs/screenshots/p07-baju1-kaos.png, p07-baju2-olahraga.png, p07-baju3-gaun.png; Console 0 error; PlayMode test 1/1 lulus)
-- [ ] #8 [P-08] Slider DNA dan simpan resep
+- [x] #8 [P-08] Slider DNA dan simpan resep — 2026-12-10 · 7d18643 (PlayMode test 2/2 lulus; screenshot: docs/screenshots/p08-sebelum-slider.png, p08-sesudah-slider.png, p08-setelah-muat.png; Console 0 error)
 - [ ] #9 [P-09] Ukur UMA di HP
 - [ ] #10 [P-10] Pembanding MetaHuman (opsional)
 - [ ] #11 [P-11] Animasi Mixamo
