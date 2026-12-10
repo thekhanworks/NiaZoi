@@ -27,6 +27,7 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
   - Jawaban 2026-12-10: setuju. /Assets/UMA/ di-.gitignore (cara impor ulang di docs/build.md), tag UMA di-commit (Enter Play Mode Options kembali sendiri ke nilai lama), preload InputSystem_Actions dikembalikan.
 
 - [ ] prompt #10 (opsional): FBX MetaHuman belum ada (Assets/_KotaKecilku/Art/MetaHuman/ tidak ada; Downloads/Desktop/Documents juga tanpa FBX, dicek 2026-12-10). Pilihan: (a) ekspor satu MetaHuman dari Unreal Engine sebagai FBX (tubuh + kepala, LOD paling ringan) lalu taruh di Assets/_KotaKecilku/Art/MetaHuman/; atau (b) lewati #10 (opsional) dan lanjut ke #11.
+  - Jawaban 2026-12-10: pilih (a). Dicek ulang: FBX tetap belum ada, dan Unreal Engine / Epic Games Launcher tidak terpasang di Mac ini (tidak ada .uproject) → ekspor harus dilakukan manual dulu.
 
 ## BUTUH BANTUAN
 
