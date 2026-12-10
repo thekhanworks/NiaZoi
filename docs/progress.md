@@ -27,7 +27,7 @@ Centang `[x]` setelah prompt selesai dan Cek berhasil lulus. Tulis tanggal dan c
 - [x] #7 [P-07] Scene uji UMA dan 3 baju — 2026-12-10 · 4a456fb (screenshot: docs/screenshots/p07-baju1-kaos.png, p07-baju2-olahraga.png, p07-baju3-gaun.png; Console 0 error; PlayMode test 1/1 lulus)
 - [x] #8 [P-08] Slider DNA dan simpan resep — 2026-12-10 · 7d18643 (PlayMode test 2/2 lulus; screenshot: docs/screenshots/p08-sebelum-slider.png, p08-sesudah-slider.png, p08-setelah-muat.png; Console 0 error)
 - [x] #9 [P-09] Ukur UMA di HP — 2026-12-10 · bf78898 (angka HP SM-N950F di docs/anggaran-performa.md: 30 fps terkunci, 30 draw call, BuildCharacter 72–107 ms, memori 2 GB; screenshot docs/screenshots/p09-hp-test-uma.png)
-- [ ] #10 [P-10] Pembanding MetaHuman (opsional) (menunggu jawaban)
+- [ ] #10 [P-10] Pembanding MetaHuman (opsional) — dilewati 2026-12-10 atas keputusan pengguna (FBX MetaHuman tidak tersedia, Unreal tidak terpasang)
 - [ ] #11 [P-11] Animasi Mixamo
 - [ ] #12 [P-12] Blender ke Unity
 
