@@ -26,6 +26,8 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
   2. Impor UMA mengubah ProjectSettings: tag UMAKeepChain/UMAIgnore ditambah (dibutuhkan UMA), Enter Play Mode Options dinyalakan, dan preload InputSystem_Actions di Player Settings terhapus. Usul: commit tag UMA, kembalikan preload InputSystem_Actions, biarkan Enter Play Mode Options. Setuju?
   - Jawaban 2026-12-10: setuju. /Assets/UMA/ di-.gitignore (cara impor ulang di docs/build.md), tag UMA di-commit (Enter Play Mode Options kembali sendiri ke nilai lama), preload InputSystem_Actions dikembalikan.
 
+- [ ] prompt #10 (opsional): FBX MetaHuman belum ada (Assets/_KotaKecilku/Art/MetaHuman/ tidak ada; Downloads/Desktop/Documents juga tanpa FBX, dicek 2026-12-10). Pilihan: (a) ekspor satu MetaHuman dari Unreal Engine sebagai FBX (tubuh + kepala, LOD paling ringan) lalu taruh di Assets/_KotaKecilku/Art/MetaHuman/; atau (b) lewati #10 (opsional) dan lanjut ke #11.
+
 ## BUTUH BANTUAN
 
 - [x] prompt #9: HP tidak terlihat oleh Mac (2026-12-10): `adb devices` kosong dan macOS tidak melihat perangkat USB apa pun. Langkah: pakai kabel USB data (bukan kabel cas saja), colok langsung ke Mac (bukan lewat hub), buka kunci HP, pilih mode USB "Transfer file", setujui "Izinkan USB debugging". Cek: `~/Library/Android/sdk/platform-tools/adb devices -l` menampilkan `device`. APK siap: Builds/KotaKecilku-uma-dev.apk (commit 6c0df5d).
