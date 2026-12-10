@@ -64,3 +64,13 @@ Untuk menjawab: tulis jawaban di bawah item, lalu ubah `- [ ]` menjadi `- [x]`, 
 7. PlayMode test Tests/PlayMode/UmaWardrobeTests.cs: tiap baju terpasang di slot yang benar.
 8. Play Mode: klik tiap tombol, screenshot docs/screenshots/p07-*.png, cek Console.
 - Hasil: UMA 3.1.7 (bukan UMA 2), ras Human Female 3.0; baju Olahraga memakai sweater (bukan sport bra). Klik tombol lewat NavigationSubmitEvent UI Toolkit via Unity MCP; Console 0 error (2 warning internal Metal "memoryless"); PlayMode test SMCity.Tests.PlayMode 1/1 lulus. Fps Editor ~1000+ (bukan angka HP).
+
+### prompt #8 — 2026-12-10
+1. Baca P-08 + Cek berhasil (PlayMode test hijau; screenshot sebelum/sesudah slider).
+2. Nama DNA dibaca dari karakter di Play Mode lewat Unity MCP: height, upperWeight/lowerWeight, headSize, shoulderWidth.
+3. Scripts/Test/UmaDnaSliderTest.cs: 4 slider UI Toolkit → DNA lalu BuildCharacter(false); slider ikut berubah setelah karakter dibangun (CharacterCreated/Updated).
+4. Scripts/Test/UmaRecipeStoreTest.cs: Simpan/Muat resep (compressed AvatarDefinition, ±540 karakter) ke uma-test-recipe.json di Application.persistentDataPath; tulis file .tmp dulu lalu ganti. Tanpa jaringan.
+5. Test_UMA.uxml/.uss: panel slider + tombol Simpan/Muat di kiri (di bawah overlay FPS); scene: komponen baru tersambung, kamera orbit dibidik 1,0 m dari jarak 4,0 m supaya karakter tinggi tidak terpotong.
+6. PlayMode test Tests/PlayMode/UmaRecipeTests.cs: ubah DNA + baju, simpan, kacaukan, muat, bandingkan (toleransi 0,01 karena DNA disimpan 1 byte).
+- Hasil: SMCity.Tests.PlayMode 2/2 lulus (UmaRecipeTests + UmaWardrobeTests). Lewat UI: slider ke 0,8/0,8/0,7/0,8 → Simpan → reset 0,5 → Muat → DNA dan slider kembali 0,8/0,8/0,7/0,8. Console 0 error (2 warning Metal "memoryless"). Screenshot: docs/screenshots/p08-sebelum-slider.png, p08-sesudah-slider.png, p08-setelah-muat.png.
+- Catatan: rentang slider dibatasi 0,2–0,8 (di 1,0 kepala keluar bingkai dan kulit tembus baju); di Berat 0,8 masih ada sedikit kulit tembus di pinggang celana pendek — perlu diatasi saat menyusun baju final (hide/occlusion). Unity harus fokus atau runInBackground dinyalakan sementara saat screenshot lewat MCP, kalau tidak frame berhenti. Test runner mengubah m_EnterPlayModeOptions di EditorSettings; dikembalikan, tidak di-commit. Fps Editor bukan angka HP.

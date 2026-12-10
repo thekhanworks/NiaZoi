@@ -278,8 +278,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: SMCity.Test::SMCity.Test.OrbitCameraTest
   target: {fileID: 717200176091025993}
-  targetOffset: {x: 0, y: 0.7, z: 0}
-  distance: 3.4
+  targetOffset: {x: 0, y: 1, z: 0}
+  distance: 4
   minDistance: 1.2
   maxDistance: 5
   yaw: 180
@@ -528,6 +528,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1870049955}
   - component: {fileID: 1870049954}
+  - component: {fileID: 1870049957}
+  - component: {fileID: 1870049956}
   m_Layer: 0
   m_Name: WardrobeTest
   m_TagString: Untagged
@@ -592,6 +594,47 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1870049956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870049953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 241f54c1c5f084deb82e5dacd4edc43c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SMCity.Test::SMCity.Test.UmaRecipeStoreTest
+  avatar: {fileID: 717200176085296663}
+  uiDocument: {fileID: 1520614709}
+  dnaSliders: {fileID: 1870049957}
+  fileName: uma-test-recipe.json
+--- !u!114 &1870049957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870049953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 05d9c41496aac4ca89c321f9b76891dd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: SMCity.Test::SMCity.Test.UmaDnaSliderTest
+  avatar: {fileID: 717200176085296663}
+  uiDocument: {fileID: 1520614709}
+  minValue: 0.2
+  maxValue: 0.8
+  sliders:
+  - trait: 0
+    sliderName: slider-height
+  - trait: 1
+    sliderName: slider-weight
+  - trait: 2
+    sliderName: slider-head
+  - trait: 3
+    sliderName: slider-shoulder
 --- !u!1 &1898619572
 GameObject:
   m_ObjectHideFlags: 0
@@ -1082,7 +1125,7 @@ MonoBehaviour:
       skinnedMeshRenderer: 0
       submeshIndex: 0
       vertexOffset: 0
-      uvAreaUpdateFrame: 3
+      uvAreaUpdateFrame: 1
       UVArea:
         serializedVersion: 2
         x: 0
@@ -1124,7 +1167,7 @@ MonoBehaviour:
       skinnedMeshRenderer: 0
       submeshIndex: 1
       vertexOffset: 3278
-      uvAreaUpdateFrame: 3
+      uvAreaUpdateFrame: 1
       UVArea:
         serializedVersion: 2
         x: 0
@@ -1166,7 +1209,7 @@ MonoBehaviour:
       skinnedMeshRenderer: 0
       submeshIndex: 2
       vertexOffset: 4071
-      uvAreaUpdateFrame: 3
+      uvAreaUpdateFrame: 1
       UVArea:
         serializedVersion: 2
         x: 0
@@ -1208,7 +1251,7 @@ MonoBehaviour:
       skinnedMeshRenderer: 0
       submeshIndex: 3
       vertexOffset: 6874
-      uvAreaUpdateFrame: 3
+      uvAreaUpdateFrame: 1
       UVArea:
         serializedVersion: 2
         x: 0
@@ -1250,7 +1293,7 @@ MonoBehaviour:
       skinnedMeshRenderer: 0
       submeshIndex: 4
       vertexOffset: 10286
-      uvAreaUpdateFrame: 3
+      uvAreaUpdateFrame: 1
       UVArea:
         serializedVersion: 2
         x: 0
@@ -1332,7 +1375,7 @@ MonoBehaviour:
       skinnedMeshRenderer: 0
       submeshIndex: 6
       vertexOffset: 14544
-      uvAreaUpdateFrame: 3
+      uvAreaUpdateFrame: 1
       UVArea:
         serializedVersion: 2
         x: 0
@@ -1373,7 +1416,7 @@ MonoBehaviour:
       skinnedMeshRenderer: 0
       submeshIndex: 7
       vertexOffset: 14704
-      uvAreaUpdateFrame: 3
+      uvAreaUpdateFrame: 1
       UVArea:
         serializedVersion: 2
         x: 0
@@ -1496,7 +1539,7 @@ MonoBehaviour:
       skinnedMeshRenderer: 0
       submeshIndex: 10
       vertexOffset: 29043
-      uvAreaUpdateFrame: 3
+      uvAreaUpdateFrame: 1
       UVArea:
         serializedVersion: 2
         x: 0
@@ -1537,7 +1580,7 @@ MonoBehaviour:
       skinnedMeshRenderer: 0
       submeshIndex: 11
       vertexOffset: 30436
-      uvAreaUpdateFrame: 3
+      uvAreaUpdateFrame: 1
       UVArea:
         serializedVersion: 2
         x: 0
@@ -1578,7 +1621,7 @@ MonoBehaviour:
       skinnedMeshRenderer: 0
       submeshIndex: 11
       vertexOffset: 29739
-      uvAreaUpdateFrame: 3
+      uvAreaUpdateFrame: 1
       UVArea:
         serializedVersion: 2
         x: 0
@@ -1619,7 +1662,7 @@ MonoBehaviour:
       skinnedMeshRenderer: 0
       submeshIndex: 11
       vertexOffset: 32500
-      uvAreaUpdateFrame: 3
+      uvAreaUpdateFrame: 1
       UVArea:
         serializedVersion: 2
         x: 0.5

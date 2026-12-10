@@ -7,13 +7,15 @@ Terakhir diperbarui: 2026-12-10 (setelah prompt #7).
   - Scenes/Boot.unity — scene 0: kamera, directional light, kubus berputar, overlay FPS
   - Scripts/Debug/FpsOverlay.cs — fps rata-rata 1 dtk, 1% low, memori (pojok kiri atas)
   - Scripts/Debug/Spinner.cs — memutar kubus di Boot
-  - Scenes/Test_UMA.unity — uji UMA: karakter Human Female 3.0, kamera orbit, 3 tombol baju (UI Toolkit), overlay FPS
+  - Scenes/Test_UMA.unity — uji UMA: karakter Human Female 3.0, kamera orbit, 3 tombol baju, 4 slider DNA + Simpan/Muat (UI Toolkit), overlay FPS
   - Scripts/Test/ (asmdef SMCity.Test → UMA_Core, Unity.InputSystem)
     - UmaWardrobeTest.cs — daftar baju (slot+recipe), tombol → SetSlot/ClearSlot lalu BuildCharacter
+    - UmaDnaSliderTest.cs — slider tinggi/berat/kepala/bahu → DNA (height, upper+lowerWeight, headSize, shoulderWidth), rentang aman 0,2–0,8, BuildCharacter(false)
+    - UmaRecipeStoreTest.cs — simpan/muat resep (compressed AvatarDefinition) ke JSON lokal di Application.persistentDataPath
     - OrbitCameraTest.cs — seret = putar, scroll/cubit = zoom; abaikan seretan di atas UI Toolkit
   - Prefabs/UMA/UMA_GLIB_Mobile.prefab — variant UMA_GLIB: atlas 1024, convertRenderTexture, mipmaps
   - Settings/UI/ — Test_UMA.uxml/.uss, TestPanelSettings.asset (1920x1080), KotaKecilkuRuntimeTheme.tss
-  - Tests/PlayMode/UmaWardrobeTests.cs (asmdef SMCity.Tests.PlayMode) — tiap baju terpasang di slotnya
+  - Tests/PlayMode/UmaWardrobeTests.cs (asmdef SMCity.Tests.PlayMode) — tiap baju terpasang di slotnya; UmaRecipeTests.cs — ubah DNA, simpan, muat ulang, bandingkan
   - Editor/BuildAndroid.cs — menu KotaKecilku/Build Android Dev → Builds/KotaKecilku-dev.apk (dev + profiler)
   - Art/ — masih kosong (.gitkeep)
 - Assets/Scenes, Assets/Settings, Assets/TutorialInfo, Readme.asset — bawaan template URP (jangan diubah tanpa bertanya)
